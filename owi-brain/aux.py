@@ -47,6 +47,12 @@ FIRMS_SOURCES = (
 FIRMS_URL = FIRMS_SOURCES[0][1]  # compatibilita' con chi importa il nome
 FIRMS_RADIUS_KM = 888
 FIRMS_MAX = 2500
+# 19/11/2026: il tetto era globale per FRP decrescente. A novembre gli incendi di savana di Sudan e Sahel
+# (alta FRP) riempivano i 2.500 posti e svuotavano i teatri con fuochi piccoli: Ucraina 27 -> 2, Gaza 227 -> 13,
+# Taiwan 122 -> 2. Il segnale THERMAL del fusion engine (>=2 hotspot entro 555 km) misurava cosi' il rango di
+# intensita' globale, non la presenza di fuochi nel teatro. Ora ogni teatro tiene i suoi primi FIRMS_PER_ZONE
+# per FRP, e i posti rimanenti si riempiono per FRP globale come prima.
+FIRMS_PER_ZONE = 150
 
 # 08/11/2026: verificati uno a uno dal container. Tolti IISS, ISW, Bulletin (403 ai bot) e Liveuamap (HTML, non RSS).
 # Aggiunte testate di teatro (regola del 02/09: interrogare la testata nazionale, non il tema) con teatro
@@ -150,6 +156,23 @@ def _firms_rows(raw):
     return n, pts
 
 
+def _firms_cap(pts, cap=None, per_zone=None):
+    """pts gia' ordinati per FRP decrescente. Quota minima per teatro, poi riempimento globale."""
+    cap = FIRMS_MAX if cap is None else cap
+    per_zone = FIRMS_PER_ZONE if per_zone is None else per_zone
+    kept, seen, used = [], set(), {}
+    for i, p in enumerate(pts):
+        z = p.get("zone")
+        if used.get(z, 0) < per_zone and len(kept) < cap:
+            kept.append(p); seen.add(i); used[z] = used.get(z, 0) + 1
+    for i, p in enumerate(pts):
+        if len(kept) >= cap:
+            break
+        if i not in seen:
+            kept.append(p)
+    return sorted(kept, key=lambda p: -p["frp"])
+
+
 def build_firms(sources=FIRMS_SOURCES, fetcher=None):
     fetcher = fetcher or (lambda url: fetch(url, timeout=180).decode("utf-8", "replace"))
     status_by_source, merged = {}, {}
@@ -177,7 +200,7 @@ def build_firms(sources=FIRMS_SOURCES, fetcher=None):
     for p in pts:  # conteggi veri per teatro, prima del tetto di visualizzazione
         by_zone_total[p["zone"]] = by_zone_total.get(p["zone"], 0) + 1
         frp_by_zone[p["zone"]] = round(frp_by_zone.get(p["zone"], 0.0) + p["frp"], 1)
-    pts = pts[:FIRMS_MAX]
+    pts = _firms_cap(pts)
     by_zone = {}
     for p in pts:
         by_zone[p["zone"]] = by_zone.get(p["zone"], 0) + 1
@@ -386,24 +409,48 @@ def _region_of(text):
     return (best[1], best[2]) if best else (None, None)
 
 
-def build_fleet():
-    xml = fetch(USNI_FEED, timeout=40).decode("utf-8", "replace")
-    # parsing a regex sul primo <item>: il feed USNI e' lungo e a volte tronco/mal formato
-    mi = re.search(r"<item>(.*?)(</item>|$)", xml, re.S)
-    if not mi:
-        raise RuntimeError("feed USNI senza <item>")
-    it = mi.group(1)
+USNI_API = "https://news.usni.org/wp-json/wp/v2/posts?categories=4137&per_page=1&_fields=date_gmt,link,title,content"
 
-    def _tag(name):
-        m = re.search(rf"<{name}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{name}>", it, re.S)
-        return (m.group(1) if m else "").strip()
-    title, link, pubraw = _tag("title"), _tag("link"), _tag("pubDate")
+
+def _usni_latest():
+    """Ultima edizione del tracker come (pub, title, link, body_html).
+    Fix 2026-11-16: il feed RSS di categoria e' fermo al 28/10 (lastBuildDate) mentre USNI ha pubblicato
+    le edizioni del 2, 9 e 16/11: fleet.json restava al 26/10 pur rigenerandosi ogni ora. Si legge prima
+    l'API REST WordPress del sito, poi il feed come riserva, e si tiene l'edizione con data piu' recente."""
+    import html as _html
+    cands = []
     try:
-        pub = parsedate_to_datetime(pubraw).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    except Exception:  # noqa: BLE001
-        pub = pubraw[:25]
-    mc = re.search(r"<content:encoded><!\[CDATA\[(.*?)(\]\]></content:encoded>|$)", it, re.S)
-    body = mc.group(1) if mc else _tag("description")
+        p = json.loads(fetch(USNI_API, timeout=40).decode("utf-8", "replace"))[0]
+        cands.append((p["date_gmt"][:19] + "Z", _html.unescape(p["title"]["rendered"]), p["link"], p["content"]["rendered"]))
+    except Exception as e:  # noqa: BLE001
+        print(f"[aux] FLEET: API USNI non disponibile ({e}), provo il feed RSS", file=sys.stderr)
+    try:
+        xml = fetch(USNI_FEED, timeout=40).decode("utf-8", "replace")
+        # parsing a regex sul primo <item>: il feed USNI e' lungo e a volte tronco/mal formato
+        mi = re.search(r"<item>(.*?)(</item>|$)", xml, re.S)
+        if not mi:
+            raise RuntimeError("feed USNI senza <item>")
+        it = mi.group(1)
+
+        def _tag(name):
+            m = re.search(rf"<{name}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{name}>", it, re.S)
+            return (m.group(1) if m else "").strip()
+        title, link, pubraw = _tag("title"), _tag("link"), _tag("pubDate")
+        try:
+            pub = parsedate_to_datetime(pubraw).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception:  # noqa: BLE001
+            pub = pubraw[:25]
+        mc = re.search(r"<content:encoded><!\[CDATA\[(.*?)(\]\]></content:encoded>|$)", it, re.S)
+        cands.append((pub, title, link, mc.group(1) if mc else _tag("description")))
+    except Exception as e:  # noqa: BLE001
+        if not cands:
+            raise
+        print(f"[aux] FLEET: feed RSS USNI non disponibile ({e})", file=sys.stderr)
+    return max(cands, key=lambda c: c[0])
+
+
+def build_fleet():
+    pub, title, link, body = _usni_latest()
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
     # spezza per paragrafi/titoli prima di togliere i tag
     body = re.sub(r"</(p|h[1-6]|div|li)>", "\n", body)

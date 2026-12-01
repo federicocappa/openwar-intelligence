@@ -1,26 +1,26 @@
 {
  "schema": "owi-iw/2",
- "run_id": "2026-11-30T15:45Z",
- "date": "2026-11-30",
- "generated_at": "2026-11-30T16:02Z",
+ "run_id": "2026-12-01T22:50Z",
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01T23:07Z",
  "memory": {
-  "days": 82,
-  "observations": 1443709,
-  "airframes": 14423,
-  "profiled": 11020,
+  "days": 83,
+  "observations": 1466115,
+  "airframes": 14482,
+  "profiled": 11059,
   "baseline_days": 45
  },
  "model": {
   "mode": "rule-based",
-  "labeled_rows": 309,
-  "positives": 36,
+  "labeled_rows": 316,
+  "positives": 39,
   "needed_rows": 60,
   "needed_positives": 10,
-  "holdout_rows": 93,
-  "auc_model": 0.562,
-  "auc_rule": 0.523,
-  "brier_model": 0.146,
-  "reason_it": "modello non promosso: AUC 0.5625 vs regola 0.5227272727272727; resta la regola I&W"
+  "holdout_rows": 95,
+  "auc_model": 0.534,
+  "auc_rule": 0.562,
+  "brier_model": 0.168,
+  "reason_it": "modello non promosso: AUC 0.5339335180055401 vs regola 0.5616343490304709; resta la regola I&W"
  },
  "method_it": "Indicatori I&W valutati contro la baseline storica di ogni teatro (z-score, finestra 45 giorni). ATTENZIONE: il punteggio misura il cambiamento rispetto alla norma del teatro, non l'intensita' assoluta: una guerra che dura da mesi e' la sua stessa baseline e risulta 'quiet' finche' non cambia ritmo. Dal 08/11/2026 entrano hotspot termici FIRMS (3 satelliti) e notizie RSS per teatro; i giorni senza fonte sono None, non zero. Punteggio = somma pesata degli z-score attivi. Il modello appreso si attiva solo con dati sufficienti e solo se batte la regola su holdout temporale; l'etichetta e' un proxy (spike GDELT o salto Threat Board entro 72h).",
  "indicators_catalog": [
@@ -105,241 +105,12 @@
  ],
  "zones": [
   {
-   "id": "myanmar",
-   "name_it": "Myanmar",
-   "lat": 19.5,
-   "lon": 96.5,
-   "radius_km": 450,
-   "rule_score": 13.9,
-   "indicators": [
-    {
-     "id": "tanker_surge",
-     "name_it": "Surge di aerocisterne",
-     "value": 0.0,
-     "baseline_mean": 0.04,
-     "baseline_std": 0.21,
-     "baseline_days": 45,
-     "z": -0.09,
-     "active": false,
-     "weight": 3.0,
-     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
-    },
-    {
-     "id": "awacs_coverage",
-     "name_it": "Copertura AWACS/C2",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
-    },
-    {
-     "id": "isr_surge",
-     "name_it": "Surge ISR",
-     "value": 0.0,
-     "baseline_mean": 0.11,
-     "baseline_std": 0.32,
-     "baseline_days": 45,
-     "z": -0.22,
-     "active": false,
-     "weight": 2.0,
-     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
-    },
-    {
-     "id": "fighter_mass",
-     "name_it": "Massa di caccia",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
-    },
-    {
-     "id": "bomber_presence",
-     "name_it": "Bombardieri strategici",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
-    },
-    {
-     "id": "transport_inflow",
-     "name_it": "Afflusso di trasporti",
-     "value": 2.0,
-     "baseline_mean": 0.24,
-     "baseline_std": 0.43,
-     "baseline_days": 45,
-     "z": 3.51,
-     "active": true,
-     "weight": 1.5,
-     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
-    },
-    {
-     "id": "staging_mass",
-     "name_it": "Massa in staging",
-     "value": 32.0,
-     "baseline_mean": 25.22,
-     "baseline_std": 11.34,
-     "baseline_days": 45,
-     "z": 0.6,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
-    },
-    {
-     "id": "new_actors",
-     "name_it": "Nuovi attori",
-     "value": 1.0,
-     "baseline_mean": 1.16,
-     "baseline_std": 0.82,
-     "baseline_days": 45,
-     "z": -0.14,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
-    },
-    {
-     "id": "night_ops",
-     "name_it": "Attivita' notturna",
-     "value": 0.0,
-     "baseline_mean": 0.04,
-     "baseline_std": 0.18,
-     "baseline_days": 45,
-     "z": -0.09,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
-    },
-    {
-     "id": "news_velocity",
-     "name_it": "Velocita' notizie (colpi)",
-     "value": 0.0,
-     "baseline_mean": 0.01,
-     "baseline_std": 0.02,
-     "baseline_days": 45,
-     "z": -0.02,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
-    },
-    {
-     "id": "thermal_surge",
-     "name_it": "Surge termico (FIRMS)",
-     "value": 1075.0,
-     "baseline_mean": 548.32,
-     "baseline_std": 370.9,
-     "baseline_days": 22,
-     "z": 1.42,
-     "active": false,
-     "weight": 2.0,
-     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
-    },
-    {
-     "id": "news_rss_velocity",
-     "name_it": "Velocita' notizie (RSS)",
-     "value": 2.0,
-     "baseline_mean": 1.5,
-     "baseline_std": 1.44,
-     "baseline_days": 24,
-     "z": 0.35,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
-    },
-    {
-     "id": "threat_delta",
-     "name_it": "Salto Threat Board",
-     "value": 6.0,
-     "baseline_mean": null,
-     "baseline_std": null,
-     "baseline_days": 45,
-     "z": 1.0,
-     "active": true,
-     "weight": 1.0,
-     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
-    }
-   ],
-   "counts": {
-    "approach_all": 32,
-    "helicopter": 1,
-    "all": 4,
-    "transport": 2,
-    "fighter": 0,
-    "bomber": 0,
-    "tanker": 0,
-    "awacs": 0,
-    "isr": 0
-   },
-   "nations": [
-    "UNK"
-   ],
-   "inputs": {
-    "firms_hotspots": 1075.0,
-    "news_items": 2.0,
-    "gdelt_strike_vol": 0.0,
-    "threat_score": 90.0
-   },
-   "data_status": "ok",
-   "strike_packages": [],
-   "orbits": [],
-   "anomalies": [
-    {
-     "hex": "881bba",
-     "callsign": "SNY302",
-     "type_code": "DA40",
-     "role": "unknown",
-     "nation": "UNK",
-     "zone": "myanmar",
-     "lat": 14.033,
-     "lon": 100.394,
-     "home_base": null,
-     "n_days": 39,
-     "reasons_it": [
-      "orario inconsueto (10Z, 0/212 osservazioni storiche)"
-     ]
-    },
-    {
-     "hex": "8002fb",
-     "callsign": "VUAVC",
-     "type_code": "B737",
-     "role": "transport",
-     "nation": "IND",
-     "zone": "myanmar",
-     "lat": 25.22,
-     "lon": 92.6125,
-     "home_base": "Agra AB",
-     "n_days": 32,
-     "reasons_it": [
-      "mai visto in myanmar (abituale: nessun teatro)"
-     ]
-    }
-   ],
-   "model_p": null,
-   "score": 13.9,
-   "level": "quiet",
-   "level_it": "nessuna anomalia rispetto alla norma del teatro",
-   "active_indicators": [
-    "Afflusso di trasporti",
-    "Salto Threat Board"
-   ]
-  },
-  {
    "id": "korea",
    "name_it": "Corea / DPRK",
    "lat": 38.0,
    "lon": 127.0,
    "radius_km": 380,
-   "rule_score": 13.6,
+   "rule_score": 10.2,
    "indicators": [
     {
      "id": "tanker_surge",
@@ -356,11 +127,11 @@
     {
      "id": "awacs_coverage",
      "name_it": "Copertura AWACS/C2",
-     "value": 2.0,
-     "baseline_mean": 0.6,
-     "baseline_std": 1.14,
+     "value": 1.0,
+     "baseline_mean": 0.64,
+     "baseline_std": 1.15,
      "baseline_days": 45,
-     "z": 1.23,
+     "z": 0.31,
      "active": false,
      "weight": 2.5,
      "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
@@ -368,11 +139,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 4.0,
-     "baseline_mean": 2.73,
-     "baseline_std": 2.05,
+     "value": 2.0,
+     "baseline_mean": 2.8,
+     "baseline_std": 2.04,
      "baseline_days": 45,
-     "z": 0.62,
+     "z": -0.39,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -417,8 +188,8 @@
      "id": "staging_mass",
      "name_it": "Massa in staging",
      "value": 14.0,
-     "baseline_mean": 14.04,
-     "baseline_std": 6.6,
+     "baseline_mean": 14.09,
+     "baseline_std": 6.59,
      "baseline_days": 45,
      "z": -0.01,
      "active": false,
@@ -428,11 +199,11 @@
     {
      "id": "new_actors",
      "name_it": "Nuovi attori",
-     "value": 4.0,
-     "baseline_mean": 3.0,
-     "baseline_std": 0.98,
+     "value": 3.0,
+     "baseline_mean": 3.02,
+     "baseline_std": 0.99,
      "baseline_days": 45,
-     "z": 0.58,
+     "z": -0.01,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -440,11 +211,11 @@
     {
      "id": "night_ops",
      "name_it": "Attivita' notturna",
-     "value": 0.02,
+     "value": 0.08,
      "baseline_mean": 0.14,
-     "baseline_std": 0.12,
+     "baseline_std": 0.13,
      "baseline_days": 45,
-     "z": -0.24,
+     "z": -0.12,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -456,7 +227,7 @@
      "baseline_mean": 0.03,
      "baseline_std": 0.03,
      "baseline_days": 45,
-     "z": -0.06,
+     "z": -0.05,
      "active": false,
      "weight": 1.5,
      "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
@@ -464,11 +235,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 1885.0,
-     "baseline_mean": 1030.55,
-     "baseline_std": 438.57,
-     "baseline_days": 22,
-     "z": 1.95,
+     "value": 3731.0,
+     "baseline_mean": 1067.7,
+     "baseline_std": 464.05,
+     "baseline_days": 23,
+     "z": 5.74,
      "active": true,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -476,11 +247,11 @@
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 25.0,
-     "baseline_mean": 18.46,
-     "baseline_std": 11.54,
-     "baseline_days": 24,
-     "z": 0.57,
+     "value": 22.0,
+     "baseline_mean": 18.72,
+     "baseline_std": 11.37,
+     "baseline_days": 25,
+     "z": 0.29,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -499,25 +270,24 @@
     }
    ],
    "counts": {
-    "all": 28,
+    "helicopter": 11,
+    "all": 20,
     "approach_all": 14,
-    "isr": 4,
-    "awacs": 2,
-    "helicopter": 15,
+    "isr": 2,
+    "awacs": 1,
     "transport": 1,
     "fighter": 0,
     "bomber": 0,
     "tanker": 0
    },
    "nations": [
-    "BRA",
     "KOR",
     "UNK",
     "USA"
    ],
    "inputs": {
-    "firms_hotspots": 1885.0,
-    "news_items": 25.0,
+    "firms_hotspots": 3731.0,
+    "news_items": 22.0,
     "gdelt_strike_vol": 0.0,
     "threat_score": 98.0
    },
@@ -525,70 +295,65 @@
    "strike_packages": [],
    "orbits": [
     {
-     "hex": "ae625b",
-     "callsign": "MALUS20",
-     "role": "isr",
-     "nation": "USA",
-     "zone": "korea",
-     "lat": 37.688,
-     "lon": 126.702,
-     "samples": 5
-    },
-    {
      "hex": "ae0401",
-     "callsign": "CATS42",
+     "callsign": "CATS88",
      "role": "isr",
      "nation": "USA",
      "zone": "korea",
-     "lat": 37.121,
-     "lon": 127.335,
-     "samples": 3
-    },
-    {
-     "hex": "71f4ed",
-     "callsign": "ABCDEFG",
-     "role": "awacs",
-     "nation": "KOR",
-     "zone": "korea",
-     "lat": 36.882,
-     "lon": 126.737,
-     "samples": 2
+     "lat": 36.896,
+     "lon": 126.988,
+     "samples": 4
     }
    ],
    "anomalies": [
     {
-     "hex": "e401d0",
-     "callsign": "PTZNA",
-     "type_code": "E550",
-     "role": "unknown",
-     "nation": "BRA",
-     "zone": "korea",
-     "lat": 37.2923,
-     "lon": 127.315,
-     "home_base": null,
-     "n_days": 14,
-     "reasons_it": [
-      "orario inconsueto (05Z, 0/163 osservazioni storiche)"
-     ]
-    },
-    {
-     "hex": "ae6dba",
-     "callsign": "MERCS88",
-     "type_code": "H64",
+     "hex": "ae6212",
+     "callsign": "CARD19",
+     "type_code": "H60",
      "role": "helicopter",
      "nation": "USA",
      "zone": "korea",
-     "lat": 36.9728,
-     "lon": 127.1965,
-     "home_base": "Camp Humphreys",
-     "n_days": 4,
+     "lat": 37.455,
+     "lon": 127.1114,
+     "home_base": "Osan AB",
+     "n_days": 12,
      "reasons_it": [
-      "orario inconsueto (12Z, 0/17 osservazioni storiche)"
+      "orario inconsueto (01Z, 3/79 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "af83e8",
+     "callsign": "CRANE01",
+     "type_code": "B748",
+     "role": "unknown",
+     "nation": "USA",
+     "zone": "korea",
+     "lat": 36.541,
+     "lon": 133.4975,
+     "home_base": null,
+     "n_days": 12,
+     "reasons_it": [
+      "mai visto in korea (abituale: nessun teatro)"
+     ]
+    },
+    {
+     "hex": "ae5a1c",
+     "callsign": "KEEP01",
+     "type_code": "H47",
+     "role": "helicopter",
+     "nation": "USA",
+     "zone": "korea",
+     "lat": 37.0932,
+     "lon": 127.0616,
+     "home_base": null,
+     "n_days": 7,
+     "reasons_it": [
+      "orario inconsueto (10Z, 0/36 osservazioni storiche)"
      ]
     }
    ],
    "model_p": null,
-   "score": 13.6,
+   "score": 10.2,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": [
@@ -596,21 +361,21 @@
    ]
   },
   {
-   "id": "arctic",
-   "name_it": "Artico",
-   "lat": 75.0,
-   "lon": 40.0,
-   "radius_km": 1300,
-   "rule_score": 8.3,
+   "id": "myanmar",
+   "name_it": "Myanmar",
+   "lat": 19.5,
+   "lon": 96.5,
+   "radius_km": 450,
+   "rule_score": 9.8,
    "indicators": [
     {
      "id": "tanker_surge",
      "name_it": "Surge di aerocisterne",
      "value": 0.0,
-     "baseline_mean": 0.22,
-     "baseline_std": 0.42,
+     "baseline_mean": 0.04,
+     "baseline_std": 0.21,
      "baseline_days": 45,
-     "z": -0.44,
+     "z": -0.09,
      "active": false,
      "weight": 3.0,
      "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
@@ -630,11 +395,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 3.0,
-     "baseline_mean": 1.51,
-     "baseline_std": 1.42,
+     "value": 0.0,
+     "baseline_mean": 0.11,
+     "baseline_std": 0.32,
      "baseline_days": 45,
-     "z": 1.05,
+     "z": -0.22,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -643,10 +408,10 @@
      "id": "fighter_mass",
      "name_it": "Massa di caccia",
      "value": 0.0,
-     "baseline_mean": 0.02,
-     "baseline_std": 0.15,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
      "baseline_days": 45,
-     "z": -0.04,
+     "z": 0.0,
      "active": false,
      "weight": 2.5,
      "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
@@ -667,22 +432,22 @@
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
      "value": 2.0,
-     "baseline_mean": 1.27,
-     "baseline_std": 1.25,
+     "baseline_mean": 0.29,
+     "baseline_std": 0.51,
      "baseline_days": 45,
-     "z": 0.59,
-     "active": false,
+     "z": 3.18,
+     "active": true,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
     },
     {
      "id": "staging_mass",
      "name_it": "Massa in staging",
-     "value": 20.0,
-     "baseline_mean": 14.16,
-     "baseline_std": 6.05,
+     "value": 30.0,
+     "baseline_mean": 25.53,
+     "baseline_std": 11.36,
      "baseline_days": 45,
-     "z": 0.97,
+     "z": 0.39,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -690,11 +455,11 @@
     {
      "id": "new_actors",
      "name_it": "Nuovi attori",
-     "value": 3.0,
-     "baseline_mean": 3.0,
-     "baseline_std": 1.41,
+     "value": 1.0,
+     "baseline_mean": 1.13,
+     "baseline_std": 0.81,
      "baseline_days": 45,
-     "z": 0.0,
+     "z": -0.13,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -702,11 +467,11 @@
     {
      "id": "night_ops",
      "name_it": "Attivita' notturna",
-     "value": 0.06,
-     "baseline_mean": 0.1,
+     "value": 0.0,
+     "baseline_mean": 0.04,
      "baseline_std": 0.18,
      "baseline_days": 45,
-     "z": -0.07,
+     "z": -0.09,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -714,9 +479,9 @@
     {
      "id": "news_velocity",
      "name_it": "Velocita' notizie (colpi)",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
+     "value": 0.02,
+     "baseline_mean": 0.02,
+     "baseline_std": 0.03,
      "baseline_days": 45,
      "z": -0.0,
      "active": false,
@@ -726,11 +491,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 2.0,
-     "baseline_mean": 1.77,
-     "baseline_std": 1.38,
-     "baseline_days": 22,
-     "z": 0.16,
+     "value": 893.0,
+     "baseline_mean": 571.22,
+     "baseline_std": 378.65,
+     "baseline_days": 23,
+     "z": 0.85,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -739,10 +504,10 @@
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
      "value": 1.0,
-     "baseline_mean": 0.38,
-     "baseline_std": 0.65,
-     "baseline_days": 24,
-     "z": 0.97,
+     "baseline_mean": 1.52,
+     "baseline_std": 1.42,
+     "baseline_days": 25,
+     "z": -0.37,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -761,261 +526,108 @@
     }
    ],
    "counts": {
-    "approach_all": 20,
-    "helicopter": 2,
-    "all": 7,
+    "approach_all": 30,
     "transport": 2,
-    "isr": 3,
-    "fighter": 0,
-    "bomber": 0,
-    "tanker": 0,
-    "awacs": 0
-   },
-   "nations": [
-    "FIN",
-    "NOR",
-    "ROU"
-   ],
-   "inputs": {
-    "firms_hotspots": 2.0,
-    "news_items": 1.0,
-    "gdelt_strike_vol": 0.0,
-    "threat_score": 70.0
-   },
-   "data_status": "ok",
-   "strike_packages": [],
-   "orbits": [],
-   "anomalies": [
-    {
-     "hex": "ae2208",
-     "callsign": "HERKY61",
-     "type_code": "C30J",
-     "role": "transport",
-     "nation": "USA",
-     "zone": "arctic",
-     "lat": 63.0803,
-     "lon": -19.0692,
-     "home_base": "Büchel AB",
-     "n_days": 23,
-     "reasons_it": [
-      "mai visto in arctic (abituale: ukraine, nato-baltic)"
-     ]
-    },
-    {
-     "hex": "478132",
-     "callsign": "SAVER30",
-     "type_code": "EH10",
-     "role": "helicopter",
-     "nation": "NOR",
-     "zone": "arctic",
-     "lat": 69.7552,
-     "lon": 19.9671,
-     "home_base": "Bodø AB",
-     "n_days": 17,
-     "reasons_it": [
-      "orario inconsueto (00Z, 1/72 osservazioni storiche)"
-     ]
-    }
-   ],
-   "model_p": null,
-   "score": 8.3,
-   "level": "quiet",
-   "level_it": "nessuna anomalia rispetto alla norma del teatro",
-   "active_indicators": []
-  },
-  {
-   "id": "taiwan",
-   "name_it": "Taiwan / Stretto",
-   "lat": 24.0,
-   "lon": 120.5,
-   "radius_km": 450,
-   "rule_score": 7.6,
-   "indicators": [
-    {
-     "id": "tanker_surge",
-     "name_it": "Surge di aerocisterne",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 3.0,
-     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
-    },
-    {
-     "id": "awacs_coverage",
-     "name_it": "Copertura AWACS/C2",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
-    },
-    {
-     "id": "isr_surge",
-     "name_it": "Surge ISR",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.0,
-     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
-    },
-    {
-     "id": "fighter_mass",
-     "name_it": "Massa di caccia",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
-    },
-    {
-     "id": "bomber_presence",
-     "name_it": "Bombardieri strategici",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
-    },
-    {
-     "id": "transport_inflow",
-     "name_it": "Afflusso di trasporti",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
-    },
-    {
-     "id": "staging_mass",
-     "name_it": "Massa in staging",
-     "value": 8.0,
-     "baseline_mean": 14.42,
-     "baseline_std": 6.02,
-     "baseline_days": 45,
-     "z": -1.07,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
-    },
-    {
-     "id": "new_actors",
-     "name_it": "Nuovi attori",
-     "value": 0.0,
-     "baseline_mean": 0.87,
-     "baseline_std": 0.34,
-     "baseline_days": 45,
-     "z": -0.93,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
-    },
-    {
-     "id": "night_ops",
-     "name_it": "Attivita' notturna",
-     "value": 0.0,
-     "baseline_mean": 0.02,
-     "baseline_std": 0.15,
-     "baseline_days": 45,
-     "z": -0.04,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
-    },
-    {
-     "id": "news_velocity",
-     "name_it": "Velocita' notizie (colpi)",
-     "value": 0.0,
-     "baseline_mean": 0.01,
-     "baseline_std": 0.01,
-     "baseline_days": 45,
-     "z": -0.01,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
-    },
-    {
-     "id": "thermal_surge",
-     "name_it": "Surge termico (FIRMS)",
-     "value": 529.0,
-     "baseline_mean": 167.82,
-     "baseline_std": 138.16,
-     "baseline_days": 22,
-     "z": 2.61,
-     "active": true,
-     "weight": 2.0,
-     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
-    },
-    {
-     "id": "news_rss_velocity",
-     "name_it": "Velocita' notizie (RSS)",
-     "value": 5.0,
-     "baseline_mean": 6.38,
-     "baseline_std": 4.37,
-     "baseline_days": 24,
-     "z": -0.31,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
-    },
-    {
-     "id": "threat_delta",
-     "name_it": "Salto Threat Board",
-     "value": 0.0,
-     "baseline_mean": null,
-     "baseline_std": null,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
-    }
-   ],
-   "counts": {
-    "approach_all": 8,
+    "all": 5,
     "fighter": 0,
     "bomber": 0,
     "tanker": 0,
     "awacs": 0,
     "isr": 0,
-    "transport": 0,
-    "helicopter": 0,
-    "all": 0
+    "helicopter": 0
    },
-   "nations": [],
+   "nations": [
+    "UNK"
+   ],
    "inputs": {
-    "firms_hotspots": 529.0,
-    "news_items": 5.0,
-    "gdelt_strike_vol": 0.0,
-    "threat_score": 81.0
+    "firms_hotspots": 893.0,
+    "news_items": 1.0,
+    "gdelt_strike_vol": 0.01508888888888889,
+    "threat_score": 90.0
    },
    "data_status": "ok",
    "strike_packages": [],
-   "orbits": [],
-   "anomalies": [],
+   "orbits": [
+    {
+     "hex": "880417",
+     "callsign": "BKBD09",
+     "role": "isr",
+     "nation": "CHE",
+     "zone": "myanmar",
+     "lat": 14.094,
+     "lon": 100.496,
+     "samples": 2
+    }
+   ],
+   "anomalies": [
+    {
+     "hex": "801486",
+     "callsign": "",
+     "type_code": "D228",
+     "role": "unknown",
+     "nation": "IND",
+     "zone": "myanmar",
+     "lat": 25.0009,
+     "lon": 92.8826,
+     "home_base": null,
+     "n_days": 5,
+     "reasons_it": [
+      "mai visto in myanmar (abituale: nessun teatro)",
+      "orario inconsueto (02Z, 0/13 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "88140f",
+     "callsign": "CBY01",
+     "type_code": "AT76",
+     "role": "unknown",
+     "nation": "UNK",
+     "zone": "myanmar",
+     "lat": 18.8438,
+     "lon": 98.9896,
+     "home_base": null,
+     "n_days": 47,
+     "reasons_it": [
+      "orario inconsueto (13Z, 1/292 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "881b65",
+     "callsign": "LKY605",
+     "type_code": "C130",
+     "role": "transport",
+     "nation": "UNK",
+     "zone": "myanmar",
+     "lat": 14.9395,
+     "lon": 100.6576,
+     "home_base": null,
+     "n_days": 20,
+     "reasons_it": [
+      "orario inconsueto (13Z, 4/117 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "801483",
+     "callsign": "IFC1806",
+     "type_code": "D228",
+     "role": "transport",
+     "nation": "IND",
+     "zone": "myanmar",
+     "lat": 25.0671,
+     "lon": 92.8047,
+     "home_base": null,
+     "n_days": 4,
+     "reasons_it": [
+      "orario inconsueto (02Z, 0/30 osservazioni storiche)"
+     ]
+    }
+   ],
    "model_p": null,
-   "score": 7.6,
+   "score": 9.8,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": [
-    "Surge termico (FIRMS)"
+    "Afflusso di trasporti"
    ]
   },
   {
@@ -1024,7 +636,7 @@
    "lat": 14.0,
    "lon": 0.0,
    "radius_km": 900,
-   "rule_score": 7.0,
+   "rule_score": 9.2,
    "indicators": [
     {
      "id": "tanker_surge",
@@ -1102,10 +714,10 @@
      "id": "staging_mass",
      "name_it": "Massa in staging",
      "value": 1.0,
-     "baseline_mean": 1.36,
+     "baseline_mean": 1.33,
      "baseline_std": 1.26,
      "baseline_days": 45,
-     "z": -0.28,
+     "z": -0.26,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -1149,11 +761,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 3494.0,
-     "baseline_mean": 2326.82,
-     "baseline_std": 632.74,
-     "baseline_days": 22,
-     "z": 1.84,
+     "value": 6608.0,
+     "baseline_mean": 2377.57,
+     "baseline_std": 664.38,
+     "baseline_days": 23,
+     "z": 6.37,
      "active": true,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -1161,11 +773,11 @@
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 3.0,
-     "baseline_mean": 1.54,
-     "baseline_std": 1.1,
-     "baseline_days": 24,
-     "z": 1.17,
+     "value": 2.0,
+     "baseline_mean": 1.6,
+     "baseline_std": 1.12,
+     "baseline_days": 25,
+     "z": 0.32,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -1196,8 +808,8 @@
    },
    "nations": [],
    "inputs": {
-    "firms_hotspots": 3494.0,
-    "news_items": 3.0,
+    "firms_hotspots": 6608.0,
+    "news_items": 2.0,
     "gdelt_strike_vol": 0.0,
     "threat_score": 98.0
    },
@@ -1206,7 +818,7 @@
    "orbits": [],
    "anomalies": [],
    "model_p": null,
-   "score": 7.0,
+   "score": 9.2,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": [
@@ -1214,12 +826,12 @@
    ]
   },
   {
-   "id": "ukraine",
-   "name_it": "Ucraina",
-   "lat": 48.5,
-   "lon": 35.0,
-   "radius_km": 650,
-   "rule_score": 4.2,
+   "id": "taiwan",
+   "name_it": "Taiwan / Stretto",
+   "lat": 24.0,
+   "lon": 120.5,
+   "radius_km": 450,
+   "rule_score": 8.9,
    "indicators": [
     {
      "id": "tanker_surge",
@@ -1248,11 +860,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 1.0,
-     "baseline_mean": 0.29,
-     "baseline_std": 0.46,
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
      "baseline_days": 45,
-     "z": 1.32,
+     "z": 0.0,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -1285,10 +897,10 @@
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
      "value": 0.0,
-     "baseline_mean": 0.18,
-     "baseline_std": 0.44,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
      "baseline_days": 45,
-     "z": -0.36,
+     "z": 0.0,
      "active": false,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
@@ -1296,11 +908,11 @@
     {
      "id": "staging_mass",
      "name_it": "Massa in staging",
-     "value": 56.0,
-     "baseline_mean": 64.56,
-     "baseline_std": 14.94,
+     "value": 10.0,
+     "baseline_mean": 14.29,
+     "baseline_std": 6.07,
      "baseline_days": 45,
-     "z": -0.57,
+     "z": -0.71,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -1308,11 +920,11 @@
     {
      "id": "new_actors",
      "name_it": "Nuovi attori",
-     "value": 1.0,
-     "baseline_mean": 0.8,
-     "baseline_std": 0.87,
+     "value": 0.0,
+     "baseline_mean": 0.84,
+     "baseline_std": 0.37,
      "baseline_days": 45,
-     "z": 0.22,
+     "z": -0.92,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -1321,10 +933,10 @@
      "id": "night_ops",
      "name_it": "Attivita' notturna",
      "value": 0.0,
-     "baseline_mean": 0.06,
-     "baseline_std": 0.21,
+     "baseline_mean": 0.02,
+     "baseline_std": 0.15,
      "baseline_days": 45,
-     "z": -0.11,
+     "z": -0.04,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -1332,11 +944,11 @@
     {
      "id": "news_velocity",
      "name_it": "Velocita' notizie (colpi)",
-     "value": 0.0,
-     "baseline_mean": 0.02,
-     "baseline_std": 0.04,
+     "value": 0.01,
+     "baseline_mean": 0.01,
+     "baseline_std": 0.01,
      "baseline_days": 45,
-     "z": -0.04,
+     "z": -0.0,
      "active": false,
      "weight": 1.5,
      "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
@@ -1344,23 +956,23 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 5.0,
-     "baseline_mean": 50.86,
-     "baseline_std": 30.73,
-     "baseline_days": 22,
-     "z": -1.49,
-     "active": false,
+     "value": 659.0,
+     "baseline_mean": 183.52,
+     "baseline_std": 154.57,
+     "baseline_days": 23,
+     "z": 3.08,
+     "active": true,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
     },
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 25.0,
-     "baseline_mean": 27.12,
-     "baseline_std": 12.18,
-     "baseline_days": 24,
-     "z": -0.17,
+     "value": 7.0,
+     "baseline_mean": 6.32,
+     "baseline_std": 4.29,
+     "baseline_days": 25,
+     "z": 0.16,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -1379,72 +991,286 @@
     }
    ],
    "counts": {
-    "approach_all": 56,
-    "isr": 1,
-    "all": 1,
+    "approach_all": 10,
     "fighter": 0,
     "bomber": 0,
     "tanker": 0,
     "awacs": 0,
+    "isr": 0,
     "transport": 0,
-    "helicopter": 0
+    "helicopter": 0,
+    "all": 0
    },
-   "nations": [
-    "USA"
-   ],
+   "nations": [],
    "inputs": {
-    "firms_hotspots": 5.0,
-    "news_items": 25.0,
-    "gdelt_strike_vol": 0.0,
-    "threat_score": 100.0
+    "firms_hotspots": 659.0,
+    "news_items": 7.0,
+    "gdelt_strike_vol": 0.005155555555555556,
+    "threat_score": 81.0
    },
    "data_status": "ok",
    "strike_packages": [],
    "orbits": [
     {
-     "hex": "ae0158",
-     "callsign": "",
-     "role": "tanker",
-     "nation": "USA",
-     "zone": "ukraine",
-     "lat": 44.665,
-     "lon": 26.129,
-     "samples": 9
-    },
-    {
-     "hex": "3b7546",
-     "callsign": "CHAMA26",
+     "hex": "ae0878",
+     "callsign": "CATS22",
      "role": "isr",
-     "nation": "FRA",
-     "zone": "ukraine",
-     "lat": 43.781,
-     "lon": 28.894,
+     "nation": "USA",
+     "zone": "taiwan",
+     "lat": 25.821,
+     "lon": 127.749,
      "samples": 2
     }
    ],
    "anomalies": [
     {
-     "hex": "adfe70",
-     "callsign": "RCH153",
-     "type_code": "C130",
-     "role": "transport",
+     "hex": "ae0878",
+     "callsign": "CATS22",
+     "type_code": "BE20",
+     "role": "isr",
      "nation": "USA",
-     "zone": "ukraine",
-     "lat": 48.0168,
-     "lon": 18.4284,
-     "home_base": null,
-     "n_days": 5,
+     "zone": "taiwan",
+     "lat": 26.0386,
+     "lon": 128.0097,
+     "home_base": "Kunsan AB",
+     "n_days": 26,
      "reasons_it": [
-      "mai visto in ukraine (abituale: nessun teatro)",
-      "orario inconsueto (13Z, 1/21 osservazioni storiche)"
+      "orario inconsueto (10Z, 16/346 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "7a3854",
+     "callsign": "",
+     "type_code": "B738",
+     "role": "unknown",
+     "nation": "CHN",
+     "zone": "taiwan",
+     "lat": 30.8784,
+     "lon": 117.2545,
+     "home_base": null,
+     "n_days": 24,
+     "reasons_it": [
+      "mai visto in taiwan (abituale: nessun teatro)"
+     ]
+    },
+    {
+     "hex": "ae0141",
+     "callsign": "",
+     "type_code": "K35R",
+     "role": "tanker",
+     "nation": "USA",
+     "zone": "taiwan",
+     "lat": 26.464,
+     "lon": 127.9755,
+     "home_base": "Ghedi AB",
+     "n_days": 15,
+     "reasons_it": [
+      "orario inconsueto (10Z, 0/26 osservazioni storiche)"
      ]
     }
    ],
    "model_p": null,
-   "score": 4.2,
+   "score": 8.9,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
-   "active_indicators": []
+   "active_indicators": [
+    "Surge termico (FIRMS)"
+   ]
+  },
+  {
+   "id": "red-sea",
+   "name_it": "Mar Rosso / Bab al-Mandeb",
+   "lat": 14.5,
+   "lon": 42.5,
+   "radius_km": 650,
+   "rule_score": 8.7,
+   "indicators": [
+    {
+     "id": "tanker_surge",
+     "name_it": "Surge di aerocisterne",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 3.0,
+     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
+    },
+    {
+     "id": "awacs_coverage",
+     "name_it": "Copertura AWACS/C2",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
+    },
+    {
+     "id": "isr_surge",
+     "name_it": "Surge ISR",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.0,
+     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
+    },
+    {
+     "id": "fighter_mass",
+     "name_it": "Massa di caccia",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
+    },
+    {
+     "id": "bomber_presence",
+     "name_it": "Bombardieri strategici",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
+    },
+    {
+     "id": "transport_inflow",
+     "name_it": "Afflusso di trasporti",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
+    },
+    {
+     "id": "staging_mass",
+     "name_it": "Massa in staging",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
+    },
+    {
+     "id": "new_actors",
+     "name_it": "Nuovi attori",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
+    },
+    {
+     "id": "night_ops",
+     "name_it": "Attivita' notturna",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
+    },
+    {
+     "id": "news_velocity",
+     "name_it": "Velocita' notizie (colpi)",
+     "value": 0.11,
+     "baseline_mean": 0.15,
+     "baseline_std": 0.13,
+     "baseline_days": 45,
+     "z": -0.07,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
+    },
+    {
+     "id": "thermal_surge",
+     "name_it": "Surge termico (FIRMS)",
+     "value": 967.0,
+     "baseline_mean": 529.65,
+     "baseline_std": 97.26,
+     "baseline_days": 23,
+     "z": 4.5,
+     "active": true,
+     "weight": 2.0,
+     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
+    },
+    {
+     "id": "news_rss_velocity",
+     "name_it": "Velocita' notizie (RSS)",
+     "value": 3.0,
+     "baseline_mean": 3.16,
+     "baseline_std": 2.49,
+     "baseline_days": 25,
+     "z": -0.06,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
+    },
+    {
+     "id": "threat_delta",
+     "name_it": "Salto Threat Board",
+     "value": 0.0,
+     "baseline_mean": null,
+     "baseline_std": null,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
+    }
+   ],
+   "counts": {
+    "fighter": 0,
+    "bomber": 0,
+    "tanker": 0,
+    "awacs": 0,
+    "isr": 0,
+    "transport": 0,
+    "helicopter": 0,
+    "all": 0,
+    "approach_all": 0
+   },
+   "nations": [],
+   "inputs": {
+    "firms_hotspots": 967.0,
+    "news_items": 3.0,
+    "gdelt_strike_vol": 0.11245555555555556,
+    "threat_score": 100.0
+   },
+   "data_status": "ok",
+   "strike_packages": [],
+   "orbits": [],
+   "anomalies": [],
+   "model_p": null,
+   "score": 8.7,
+   "level": "quiet",
+   "level_it": "nessuna anomalia rispetto alla norma del teatro",
+   "active_indicators": [
+    "Surge termico (FIRMS)"
+   ]
   },
   {
    "id": "nato-baltic",
@@ -1452,16 +1278,16 @@
    "lat": 58.0,
    "lon": 24.0,
    "radius_km": 550,
-   "rule_score": 3.1,
+   "rule_score": 8.7,
    "indicators": [
     {
      "id": "tanker_surge",
      "name_it": "Surge di aerocisterne",
-     "value": 0.0,
-     "baseline_mean": 0.6,
+     "value": 1.0,
+     "baseline_mean": 0.58,
      "baseline_std": 0.72,
      "baseline_days": 45,
-     "z": -0.77,
+     "z": 0.56,
      "active": false,
      "weight": 3.0,
      "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
@@ -1481,11 +1307,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 5.0,
-     "baseline_mean": 3.51,
-     "baseline_std": 2.22,
+     "value": 4.0,
+     "baseline_mean": 3.56,
+     "baseline_std": 2.23,
      "baseline_days": 45,
-     "z": 0.67,
+     "z": 0.2,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -1517,11 +1343,11 @@
     {
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
-     "value": 10.0,
-     "baseline_mean": 8.49,
+     "value": 11.0,
+     "baseline_mean": 8.56,
      "baseline_std": 4.35,
      "baseline_days": 45,
-     "z": 0.35,
+     "z": 0.56,
      "active": false,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
@@ -1529,11 +1355,11 @@
     {
      "id": "staging_mass",
      "name_it": "Massa in staging",
-     "value": 87.0,
-     "baseline_mean": 116.6,
-     "baseline_std": 42.64,
+     "value": 125.0,
+     "baseline_mean": 113.93,
+     "baseline_std": 40.35,
      "baseline_days": 45,
-     "z": -0.69,
+     "z": 0.27,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -1542,10 +1368,10 @@
      "id": "new_actors",
      "name_it": "Nuovi attori",
      "value": 9.0,
-     "baseline_mean": 8.29,
+     "baseline_mean": 8.31,
      "baseline_std": 2.58,
      "baseline_days": 45,
-     "z": 0.25,
+     "z": 0.24,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -1577,11 +1403,560 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
+     "value": 10.0,
+     "baseline_mean": 28.74,
+     "baseline_std": 11.47,
+     "baseline_days": 23,
+     "z": -1.63,
+     "active": false,
+     "weight": 2.0,
+     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
+    },
+    {
+     "id": "news_rss_velocity",
+     "name_it": "Velocita' notizie (RSS)",
+     "value": 9.0,
+     "baseline_mean": 3.68,
+     "baseline_std": 2.15,
+     "baseline_days": 25,
+     "z": 2.47,
+     "active": true,
+     "weight": 1.0,
+     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
+    },
+    {
+     "id": "threat_delta",
+     "name_it": "Salto Threat Board",
+     "value": 0.0,
+     "baseline_mean": null,
+     "baseline_std": null,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
+    }
+   ],
+   "counts": {
+    "approach_all": 125,
+    "transport": 11,
+    "all": 18,
+    "tanker": 1,
+    "isr": 4,
+    "helicopter": 1,
+    "fighter": 0,
+    "bomber": 0,
+    "awacs": 0
+   },
+   "nations": [
+    "BEL",
+    "DZA",
+    "FIN",
+    "NLD",
+    "NOR",
+    "ROU",
+    "RUS",
+    "UNK",
+    "USA"
+   ],
+   "inputs": {
+    "firms_hotspots": 10.0,
+    "news_items": 9.0,
+    "gdelt_strike_vol": 0.0,
+    "threat_score": 100.0
+   },
+   "data_status": "ok",
+   "strike_packages": [],
+   "orbits": [
+    {
+     "hex": "459904",
+     "callsign": "FHV22",
+     "role": "isr",
+     "nation": "DNK",
+     "zone": "nato-baltic",
+     "lat": 55.072,
+     "lon": 12.642,
+     "samples": 12
+    },
+    {
+     "hex": "ae118a",
+     "callsign": "PAT63",
+     "role": "isr",
+     "nation": "USA",
+     "zone": "nato-baltic",
+     "lat": 60.2,
+     "lon": 11.078,
+     "samples": 2
+    }
+   ],
+   "anomalies": [
+    {
+     "hex": "508003",
+     "callsign": "ADB5587",
+     "type_code": "A124",
+     "role": "transport",
+     "nation": "UKR",
+     "zone": "nato-baltic",
+     "lat": 52.1325,
+     "lon": 10.2871,
+     "home_base": null,
+     "n_days": 37,
+     "reasons_it": [
+      "orario inconsueto (18Z, 11/252 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "44f682",
+     "callsign": "BAF648",
+     "type_code": "A400",
+     "role": "transport",
+     "nation": "BEL",
+     "zone": "nato-baltic",
+     "lat": 53.9195,
+     "lon": 20.1437,
+     "home_base": "BA 113 Saint-Dizier",
+     "n_days": 5,
+     "reasons_it": [
+      "mai visto in nato-baltic (abituale: nessun teatro)"
+     ]
+    },
+    {
+     "hex": "480c40",
+     "callsign": "MMF40",
+     "type_code": "A332",
+     "role": "tanker_mrtt",
+     "nation": "NLD",
+     "zone": "nato-baltic",
+     "lat": 54.1331,
+     "lon": 21.4756,
+     "home_base": "Volkel AB",
+     "n_days": 5,
+     "reasons_it": [
+      "orario inconsueto (10Z, 1/89 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "3f564f",
+     "callsign": "DEALR01",
+     "type_code": "",
+     "role": "unknown",
+     "nation": "DEU",
+     "zone": "nato-baltic",
+     "lat": 54.0657,
+     "lon": 12.0682,
+     "home_base": null,
+     "n_days": 4,
+     "reasons_it": [
+      "orario inconsueto (13Z, 0/15 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "47812d",
+     "callsign": "",
+     "type_code": "EH10",
+     "role": "helicopter",
+     "nation": "NOR",
+     "zone": "nato-baltic",
+     "lat": 59.3443,
+     "lon": 10.8283,
+     "home_base": "Rygge AB",
+     "n_days": 3,
+     "reasons_it": [
+      "orario inconsueto (11Z, 0/20 osservazioni storiche)"
+     ]
+    }
+   ],
+   "model_p": null,
+   "score": 8.7,
+   "level": "quiet",
+   "level_it": "nessuna anomalia rispetto alla norma del teatro",
+   "active_indicators": [
+    "Velocita' notizie (RSS)"
+   ]
+  },
+  {
+   "id": "lebanon-syria",
+   "name_it": "Siria / Libano",
+   "lat": 34.3,
+   "lon": 36.5,
+   "radius_km": 320,
+   "rule_score": 5.9,
+   "indicators": [
+    {
+     "id": "tanker_surge",
+     "name_it": "Surge di aerocisterne",
+     "value": 0.0,
+     "baseline_mean": 1.0,
+     "baseline_std": 1.13,
+     "baseline_days": 45,
+     "z": -0.89,
+     "active": false,
+     "weight": 3.0,
+     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
+    },
+    {
+     "id": "awacs_coverage",
+     "name_it": "Copertura AWACS/C2",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
+    },
+    {
+     "id": "isr_surge",
+     "name_it": "Surge ISR",
+     "value": 0.0,
+     "baseline_mean": 0.64,
+     "baseline_std": 1.03,
+     "baseline_days": 45,
+     "z": -0.63,
+     "active": false,
+     "weight": 2.0,
+     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
+    },
+    {
+     "id": "fighter_mass",
+     "name_it": "Massa di caccia",
+     "value": 0.0,
+     "baseline_mean": 0.02,
+     "baseline_std": 0.15,
+     "baseline_days": 45,
+     "z": -0.04,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
+    },
+    {
+     "id": "bomber_presence",
+     "name_it": "Bombardieri strategici",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
+    },
+    {
+     "id": "transport_inflow",
+     "name_it": "Afflusso di trasporti",
+     "value": 4.0,
+     "baseline_mean": 2.8,
+     "baseline_std": 1.62,
+     "baseline_days": 45,
+     "z": 0.72,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
+    },
+    {
+     "id": "staging_mass",
+     "name_it": "Massa in staging",
+     "value": 15.0,
+     "baseline_mean": 16.38,
+     "baseline_std": 4.07,
+     "baseline_days": 45,
+     "z": -0.34,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
+    },
+    {
+     "id": "new_actors",
+     "name_it": "Nuovi attori",
+     "value": 5.0,
+     "baseline_mean": 5.18,
+     "baseline_std": 1.66,
+     "baseline_days": 45,
+     "z": -0.08,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
+    },
+    {
+     "id": "night_ops",
+     "name_it": "Attivita' notturna",
+     "value": 0.0,
+     "baseline_mean": 0.08,
+     "baseline_std": 0.12,
+     "baseline_days": 45,
+     "z": -0.15,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
+    },
+    {
+     "id": "news_velocity",
+     "name_it": "Velocita' notizie (colpi)",
+     "value": 0.0,
+     "baseline_mean": 0.05,
+     "baseline_std": 0.05,
+     "baseline_days": 45,
+     "z": -0.11,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
+    },
+    {
+     "id": "thermal_surge",
+     "name_it": "Surge termico (FIRMS)",
+     "value": 38.0,
+     "baseline_mean": 133.17,
+     "baseline_std": 51.84,
+     "baseline_days": 23,
+     "z": -1.84,
+     "active": false,
+     "weight": 2.0,
+     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
+    },
+    {
+     "id": "news_rss_velocity",
+     "name_it": "Velocita' notizie (RSS)",
+     "value": 11.0,
+     "baseline_mean": 1.76,
+     "baseline_std": 1.27,
+     "baseline_days": 25,
+     "z": 6.96,
+     "active": true,
+     "weight": 1.0,
+     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
+    },
+    {
+     "id": "threat_delta",
+     "name_it": "Salto Threat Board",
+     "value": 0.0,
+     "baseline_mean": null,
+     "baseline_std": null,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
+    }
+   ],
+   "counts": {
+    "approach_all": 15,
+    "transport": 4,
+    "all": 6,
+    "fighter": 0,
+    "bomber": 0,
+    "tanker": 0,
+    "awacs": 0,
+    "isr": 0,
+    "helicopter": 0
+   },
+   "nations": [
+    "ARE",
+    "BEL",
+    "DEU",
+    "KWT",
+    "UNK"
+   ],
+   "inputs": {
+    "firms_hotspots": 38.0,
+    "news_items": 11.0,
+    "gdelt_strike_vol": 0.0,
+    "threat_score": 99.0
+   },
+   "data_status": "ok",
+   "strike_packages": [],
+   "orbits": [],
+   "anomalies": [
+    {
+     "hex": "adfd6d",
+     "callsign": "",
+     "type_code": "SW4",
+     "role": "unknown",
+     "nation": "USA",
+     "zone": "lebanon-syria",
+     "lat": 35.1651,
+     "lon": 30.1072,
+     "home_base": null,
+     "n_days": 38,
+     "reasons_it": [
+      "mai visto in lebanon-syria (abituale: ukraine, arctic, nato-baltic)"
+     ]
+    },
+    {
+     "hex": "44f688",
+     "callsign": "BAF663",
+     "type_code": "A400",
+     "role": "transport",
+     "nation": "BEL",
+     "zone": "lebanon-syria",
+     "lat": 33.7863,
+     "lon": 35.2888,
+     "home_base": "Grafenwoehr",
+     "n_days": 15,
+     "reasons_it": [
+      "mai visto in lebanon-syria (abituale: ukraine, arctic)"
+     ]
+    },
+    {
+     "hex": "4b82d0",
+     "callsign": "",
+     "type_code": "B429",
+     "role": "helicopter",
+     "nation": "TUR",
+     "zone": "lebanon-syria",
+     "lat": 37.1477,
+     "lon": 30.8086,
+     "home_base": "Aksaz Naval Base",
+     "n_days": 10,
+     "reasons_it": [
+      "orario inconsueto (14Z, 1/24 osservazioni storiche)"
+     ]
+    }
+   ],
+   "model_p": null,
+   "score": 5.9,
+   "level": "quiet",
+   "level_it": "nessuna anomalia rispetto alla norma del teatro",
+   "active_indicators": [
+    "Velocita' notizie (RSS)"
+   ]
+  },
+  {
+   "id": "arctic",
+   "name_it": "Artico",
+   "lat": 75.0,
+   "lon": 40.0,
+   "radius_km": 1300,
+   "rule_score": 5.7,
+   "indicators": [
+    {
+     "id": "tanker_surge",
+     "name_it": "Surge di aerocisterne",
+     "value": 0.0,
+     "baseline_mean": 0.22,
+     "baseline_std": 0.42,
+     "baseline_days": 45,
+     "z": -0.44,
+     "active": false,
+     "weight": 3.0,
+     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
+    },
+    {
+     "id": "awacs_coverage",
+     "name_it": "Copertura AWACS/C2",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
+    },
+    {
+     "id": "isr_surge",
+     "name_it": "Surge ISR",
+     "value": 1.0,
+     "baseline_mean": 1.53,
+     "baseline_std": 1.44,
+     "baseline_days": 45,
+     "z": -0.37,
+     "active": false,
+     "weight": 2.0,
+     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
+    },
+    {
+     "id": "fighter_mass",
+     "name_it": "Massa di caccia",
+     "value": 0.0,
+     "baseline_mean": 0.02,
+     "baseline_std": 0.15,
+     "baseline_days": 45,
+     "z": -0.04,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
+    },
+    {
+     "id": "bomber_presence",
+     "name_it": "Bombardieri strategici",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": 0.0,
+     "active": false,
+     "weight": 2.5,
+     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
+    },
+    {
+     "id": "transport_inflow",
+     "name_it": "Afflusso di trasporti",
+     "value": 0.0,
+     "baseline_mean": 1.29,
+     "baseline_std": 1.25,
+     "baseline_days": 45,
+     "z": -1.03,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
+    },
+    {
+     "id": "staging_mass",
+     "name_it": "Massa in staging",
      "value": 17.0,
-     "baseline_mean": 29.27,
-     "baseline_std": 11.45,
-     "baseline_days": 22,
-     "z": -1.07,
+     "baseline_mean": 14.27,
+     "baseline_std": 6.13,
+     "baseline_days": 45,
+     "z": 0.45,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
+    },
+    {
+     "id": "new_actors",
+     "name_it": "Nuovi attori",
+     "value": 2.0,
+     "baseline_mean": 3.0,
+     "baseline_std": 1.41,
+     "baseline_days": 45,
+     "z": -0.58,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
+    },
+    {
+     "id": "night_ops",
+     "name_it": "Attivita' notturna",
+     "value": 0.0,
+     "baseline_mean": 0.1,
+     "baseline_std": 0.18,
+     "baseline_days": 45,
+     "z": -0.19,
+     "active": false,
+     "weight": 1.0,
+     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
+    },
+    {
+     "id": "news_velocity",
+     "name_it": "Velocita' notizie (colpi)",
+     "value": 0.0,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
+     "baseline_days": 45,
+     "z": -0.0,
+     "active": false,
+     "weight": 1.5,
+     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
+    },
+    {
+     "id": "thermal_surge",
+     "name_it": "Surge termico (FIRMS)",
+     "value": 4.0,
+     "baseline_mean": 1.78,
+     "baseline_std": 1.35,
+     "baseline_days": 23,
+     "z": 1.65,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -1590,10 +1965,10 @@
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
      "value": 0.0,
-     "baseline_mean": 3.83,
-     "baseline_std": 2.06,
-     "baseline_days": 24,
-     "z": -1.86,
+     "baseline_mean": 0.4,
+     "baseline_std": 0.65,
+     "baseline_days": 25,
+     "z": -0.62,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -1612,111 +1987,108 @@
     }
    ],
    "counts": {
-    "approach_all": 87,
-    "helicopter": 3,
-    "all": 30,
-    "transport": 10,
-    "isr": 5,
+    "approach_all": 17,
+    "helicopter": 1,
+    "all": 2,
+    "isr": 1,
     "fighter": 0,
     "bomber": 0,
     "tanker": 0,
-    "awacs": 0
+    "awacs": 0,
+    "transport": 0
    },
    "nations": [
-    "DEU",
-    "DNK",
     "FIN",
-    "ITA",
-    "NOR",
-    "ROU",
-    "RUS",
-    "UNK",
-    "USA"
+    "NOR"
    ],
    "inputs": {
-    "firms_hotspots": 17.0,
+    "firms_hotspots": 4.0,
     "news_items": 0.0,
     "gdelt_strike_vol": 0.0,
-    "threat_score": 100.0
+    "threat_score": 70.0
    },
    "data_status": "ok",
    "strike_packages": [],
-   "orbits": [
-    {
-     "hex": "459904",
-     "callsign": "FHV22",
-     "role": "isr",
-     "nation": "DNK",
-     "zone": "nato-baltic",
-     "lat": 55.524,
-     "lon": 11.471,
-     "samples": 4
-    }
-   ],
+   "orbits": [],
    "anomalies": [
     {
-     "hex": "4984b5",
-     "callsign": "CEF234",
-     "type_code": "C295",
-     "role": "transport",
-     "nation": "CZE",
-     "zone": "nato-baltic",
-     "lat": 50.1213,
-     "lon": 14.5349,
-     "home_base": "Grafenwoehr",
-     "n_days": 42,
-     "reasons_it": [
-      "orario inconsueto (02Z, 2/605 osservazioni storiche)"
-     ]
-    },
-    {
-     "hex": "ae11fa",
-     "callsign": "BOXER49",
-     "type_code": "B737",
-     "role": "transport",
-     "nation": "USA",
-     "zone": "nato-baltic",
-     "lat": 60.5455,
-     "lon": 10.0141,
+     "hex": "3b7568",
+     "callsign": "FAF4137",
+     "type_code": "A332",
+     "role": "tanker_mrtt",
+     "nation": "FRA",
+     "zone": "arctic",
+     "lat": 60.1309,
+     "lon": -11.4031,
      "home_base": null,
-     "n_days": 35,
+     "n_days": 38,
      "reasons_it": [
-      "orario inconsueto (04Z, 17/394 osservazioni storiche)"
+      "mai visto in arctic (abituale: iran-gulf, lebanon-syria, nato-baltic, gaza)"
      ]
     },
     {
-     "hex": "3ffb97",
-     "callsign": "DMIPY",
-     "type_code": "SD2",
-     "role": "unknown",
-     "nation": "DEU",
-     "zone": "nato-baltic",
-     "lat": 52.8045,
-     "lon": 13.6266,
-     "home_base": null,
-     "n_days": 10,
-     "reasons_it": [
-      "orario inconsueto (07Z, 2/65 osservazioni storiche)"
-     ]
-    },
-    {
-     "hex": "45f42b",
-     "callsign": "DAF8035",
+     "hex": "478115",
+     "callsign": "HUSKY31",
      "type_code": "C30J",
      "role": "transport",
-     "nation": "DNK",
-     "zone": "nato-baltic",
-     "lat": 57.0435,
-     "lon": 9.9829,
+     "nation": "NOR",
+     "zone": "arctic",
+     "lat": 62.4019,
+     "lon": 10.0924,
+     "home_base": "Rygge AB",
+     "n_days": 37,
+     "reasons_it": [
+      "orario inconsueto (22Z, 4/556 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "478130",
+     "callsign": "SAVER70",
+     "type_code": "EH10",
+     "role": "helicopter",
+     "nation": "NOR",
+     "zone": "arctic",
+     "lat": 60.5429,
+     "lon": 4.8665,
      "home_base": null,
+     "n_days": 19,
+     "reasons_it": [
+      "orario inconsueto (12Z, 3/64 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "43c799",
+     "callsign": "FANG0011",
+     "type_code": "EUFI",
+     "role": "fighter",
+     "nation": "UK",
+     "zone": "arctic",
+     "lat": 57.2955,
+     "lon": -0.2912,
+     "home_base": "HMNB Clyde (Faslane)",
      "n_days": 6,
      "reasons_it": [
-      "orario inconsueto (04Z, 0/57 osservazioni storiche)"
+      "orario inconsueto (14Z, 0/24 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "43c7ae",
+     "callsign": "LOS00010",
+     "type_code": "EUFI",
+     "role": "fighter",
+     "nation": "UK",
+     "zone": "arctic",
+     "lat": 57.7017,
+     "lon": -1.5738,
+     "home_base": "RAF Lossiemouth",
+     "n_days": 4,
+     "reasons_it": [
+      "orario inconsueto (17Z, 0/15 osservazioni storiche)"
      ]
     }
    ],
    "model_p": null,
-   "score": 3.1,
+   "score": 5.7,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": []
@@ -1727,16 +2099,16 @@
    "lat": 31.4,
    "lon": 34.4,
    "radius_km": 180,
-   "rule_score": 1.5,
+   "rule_score": 5.2,
    "indicators": [
     {
      "id": "tanker_surge",
      "name_it": "Surge di aerocisterne",
-     "value": 1.0,
-     "baseline_mean": 6.84,
-     "baseline_std": 1.97,
+     "value": 7.0,
+     "baseline_mean": 6.8,
+     "baseline_std": 2.03,
      "baseline_days": 45,
-     "z": -2.23,
+     "z": 0.08,
      "active": false,
      "weight": 3.0,
      "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
@@ -1756,11 +2128,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 1.0,
+     "value": 2.0,
      "baseline_mean": 2.4,
      "baseline_std": 2.08,
      "baseline_days": 45,
-     "z": -0.67,
+     "z": -0.19,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -1792,11 +2164,11 @@
     {
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
-     "value": 4.0,
+     "value": 1.0,
      "baseline_mean": 3.51,
      "baseline_std": 1.77,
      "baseline_days": 45,
-     "z": 0.26,
+     "z": -1.34,
      "active": false,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
@@ -1805,10 +2177,10 @@
      "id": "staging_mass",
      "name_it": "Massa in staging",
      "value": 1.0,
-     "baseline_mean": 4.73,
-     "baseline_std": 2.0,
+     "baseline_mean": 4.53,
+     "baseline_std": 1.91,
      "baseline_days": 45,
-     "z": -1.72,
+     "z": -1.66,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -1816,11 +2188,11 @@
     {
      "id": "new_actors",
      "name_it": "Nuovi attori",
-     "value": 5.0,
+     "value": 4.0,
      "baseline_mean": 5.22,
      "baseline_std": 1.59,
      "baseline_days": 45,
-     "z": -0.1,
+     "z": -0.53,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -1828,11 +2200,11 @@
     {
      "id": "night_ops",
      "name_it": "Attivita' notturna",
-     "value": 0.0,
+     "value": 0.36,
      "baseline_mean": 0.12,
      "baseline_std": 0.09,
      "baseline_days": 45,
-     "z": -0.24,
+     "z": 0.49,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -1852,11 +2224,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 218.0,
-     "baseline_mean": 252.91,
-     "baseline_std": 97.17,
-     "baseline_days": 22,
-     "z": -0.36,
+     "value": 151.0,
+     "baseline_mean": 251.39,
+     "baseline_std": 95.22,
+     "baseline_days": 23,
+     "z": -1.05,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -1864,12 +2236,12 @@
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 25.0,
-     "baseline_mean": 20.29,
-     "baseline_std": 7.29,
-     "baseline_days": 24,
-     "z": 0.65,
-     "active": false,
+     "value": 41.0,
+     "baseline_mean": 20.48,
+     "baseline_std": 7.2,
+     "baseline_days": 25,
+     "z": 2.85,
+     "active": true,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
     },
@@ -1887,26 +2259,25 @@
     }
    ],
    "counts": {
-    "all": 15,
-    "transport": 4,
-    "tanker": 1,
-    "helicopter": 1,
+    "tanker": 7,
+    "all": 13,
+    "isr": 2,
     "approach_all": 1,
-    "isr": 1,
+    "transport": 1,
     "fighter": 0,
     "bomber": 0,
-    "awacs": 0
+    "awacs": 0,
+    "helicopter": 0
    },
    "nations": [
     "CZE",
     "ISR",
     "UK",
-    "UNK",
     "USA"
    ],
    "inputs": {
-    "firms_hotspots": 218.0,
-    "news_items": 25.0,
+    "firms_hotspots": 151.0,
+    "news_items": 41.0,
     "gdelt_strike_vol": 0.0,
     "threat_score": 83.0
    },
@@ -1914,14 +2285,44 @@
    "strike_packages": [],
    "orbits": [
     {
-     "hex": "738a69",
-     "callsign": "IRON",
+     "hex": "738a4c",
+     "callsign": "BOLT",
      "role": "isr",
      "nation": "ISR",
      "zone": "gaza",
-     "lat": 32.159,
-     "lon": 34.64,
-     "samples": 5
+     "lat": 32.021,
+     "lon": 35.112,
+     "samples": 4
+    },
+    {
+     "hex": "ae0629",
+     "callsign": "",
+     "role": "tanker",
+     "nation": "USA",
+     "zone": "gaza",
+     "lat": 31.944,
+     "lon": 34.852,
+     "samples": 4
+    },
+    {
+     "hex": "ae0486",
+     "callsign": "",
+     "role": "tanker",
+     "nation": "USA",
+     "zone": "gaza",
+     "lat": 31.983,
+     "lon": 35.051,
+     "samples": 2
+    },
+    {
+     "hex": "ae04dc",
+     "callsign": "",
+     "role": "tanker",
+     "nation": "USA",
+     "zone": "gaza",
+     "lat": 31.895,
+     "lon": 35.051,
+     "samples": 2
     }
    ],
    "anomalies": [
@@ -1932,228 +2333,67 @@
      "role": "transport",
      "nation": "CZE",
      "zone": "gaza",
-     "lat": 30.7196,
-     "lon": 35.2536,
+     "lat": 31.5809,
+     "lon": 34.8791,
      "home_base": null,
-     "n_days": 21,
+     "n_days": 22,
      "reasons_it": [
-      "orario inconsueto (05Z, 6/157 osservazioni storiche)"
+      "orario inconsueto (17Z, 2/160 osservazioni storiche)"
      ]
     },
     {
-     "hex": "ae0e5d",
-     "callsign": "MFO500A",
-     "type_code": "H60",
-     "role": "helicopter",
+     "hex": "ae079f",
+     "callsign": "",
+     "type_code": "K35R",
+     "role": "tanker",
      "nation": "USA",
      "zone": "gaza",
-     "lat": 30.9086,
-     "lon": 34.2253,
-     "home_base": "Nevatim AFB",
-     "n_days": 5,
+     "lat": 32.1555,
+     "lon": 34.8124,
+     "home_base": null,
+     "n_days": 17,
      "reasons_it": [
-      "orario inconsueto (08Z, 0/18 osservazioni storiche)"
+      "orario inconsueto (00Z, 5/159 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "ae0689",
+     "callsign": "",
+     "type_code": "K35R",
+     "role": "tanker",
+     "nation": "USA",
+     "zone": "gaza",
+     "lat": 32.0326,
+     "lon": 34.5696,
+     "home_base": "Palmachim AB",
+     "n_days": 11,
+     "reasons_it": [
+      "orario inconsueto (20Z, 1/46 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "738bf4",
+     "callsign": "0000322",
+     "type_code": "A119",
+     "role": "unknown",
+     "nation": "ISR",
+     "zone": "gaza",
+     "lat": 31.2889,
+     "lon": 34.8178,
+     "home_base": "Palmachim AB",
+     "n_days": 8,
+     "reasons_it": [
+      "orario inconsueto (11Z, 1/26 osservazioni storiche)"
      ]
     }
    ],
    "model_p": null,
-   "score": 1.5,
+   "score": 5.2,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
-   "active_indicators": []
-  },
-  {
-   "id": "red-sea",
-   "name_it": "Mar Rosso / Bab al-Mandeb",
-   "lat": 14.5,
-   "lon": 42.5,
-   "radius_km": 650,
-   "rule_score": 0.5,
-   "indicators": [
-    {
-     "id": "tanker_surge",
-     "name_it": "Surge di aerocisterne",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 3.0,
-     "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
-    },
-    {
-     "id": "awacs_coverage",
-     "name_it": "Copertura AWACS/C2",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Un radar volante in stazione fuori dal normale indica gestione dello spazio aereo per un'operazione, non addestramento."
-    },
-    {
-     "id": "isr_surge",
-     "name_it": "Surge ISR",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.0,
-     "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
-    },
-    {
-     "id": "fighter_mass",
-     "name_it": "Massa di caccia",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
-    },
-    {
-     "id": "bomber_presence",
-     "name_it": "Bombardieri strategici",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 2.5,
-     "why_it": "Bombardieri nel teatro sono rari: segnale deliberato o preparazione di un colpo a distanza."
-    },
-    {
-     "id": "transport_inflow",
-     "name_it": "Afflusso di trasporti",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
-    },
-    {
-     "id": "staging_mass",
-     "name_it": "Massa in staging",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
-    },
-    {
-     "id": "new_actors",
-     "name_it": "Nuovi attori",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
-    },
-    {
-     "id": "night_ops",
-     "name_it": "Attivita' notturna",
-     "value": 0.0,
-     "baseline_mean": 0.0,
-     "baseline_std": 0.0,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
-    },
-    {
-     "id": "news_velocity",
-     "name_it": "Velocita' notizie (colpi)",
-     "value": 0.0,
-     "baseline_mean": 0.15,
-     "baseline_std": 0.13,
-     "baseline_days": 45,
-     "z": -0.29,
-     "active": false,
-     "weight": 1.5,
-     "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
-    },
-    {
-     "id": "thermal_surge",
-     "name_it": "Surge termico (FIRMS)",
-     "value": 507.0,
-     "baseline_mean": 530.68,
-     "baseline_std": 99.42,
-     "baseline_days": 22,
-     "z": -0.24,
-     "active": false,
-     "weight": 2.0,
-     "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
-    },
-    {
-     "id": "news_rss_velocity",
-     "name_it": "Velocita' notizie (RSS)",
-     "value": 4.0,
-     "baseline_mean": 3.12,
-     "baseline_std": 2.54,
-     "baseline_days": 24,
-     "z": 0.34,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
-    },
-    {
-     "id": "threat_delta",
-     "name_it": "Salto Threat Board",
-     "value": 0.0,
-     "baseline_mean": null,
-     "baseline_std": null,
-     "baseline_days": 45,
-     "z": 0.0,
-     "active": false,
-     "weight": 1.0,
-     "why_it": "Il punteggio OWI del teatro e' salito di >= 6 punti dal run precedente."
-    }
-   ],
-   "counts": {
-    "fighter": 0,
-    "bomber": 0,
-    "tanker": 0,
-    "awacs": 0,
-    "isr": 0,
-    "transport": 0,
-    "helicopter": 0,
-    "all": 0,
-    "approach_all": 0
-   },
-   "nations": [],
-   "inputs": {
-    "firms_hotspots": 507.0,
-    "news_items": 4.0,
-    "gdelt_strike_vol": 0.0,
-    "threat_score": 100.0
-   },
-   "data_status": "ok",
-   "strike_packages": [],
-   "orbits": [],
-   "anomalies": [],
-   "model_p": null,
-   "score": 0.5,
-   "level": "quiet",
-   "level_it": "nessuna anomalia rispetto alla norma del teatro",
-   "active_indicators": []
+   "active_indicators": [
+    "Velocita' notizie (RSS)"
+   ]
   },
   {
    "id": "sudan",
@@ -2161,7 +2401,7 @@
    "lat": 15.5,
    "lon": 32.5,
    "radius_km": 550,
-   "rule_score": 0.4,
+   "rule_score": 4.0,
    "indicators": [
     {
      "id": "tanker_surge",
@@ -2286,11 +2526,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 1769.0,
-     "baseline_mean": 2058.59,
-     "baseline_std": 585.16,
-     "baseline_days": 22,
-     "z": -0.49,
+     "value": 2757.0,
+     "baseline_mean": 2046.0,
+     "baseline_std": 574.89,
+     "baseline_days": 23,
+     "z": 1.24,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -2299,10 +2539,10 @@
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
      "value": 2.0,
-     "baseline_mean": 1.58,
-     "baseline_std": 1.41,
-     "baseline_days": 24,
-     "z": 0.3,
+     "baseline_mean": 1.6,
+     "baseline_std": 1.38,
+     "baseline_days": 25,
+     "z": 0.29,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -2333,7 +2573,7 @@
    },
    "nations": [],
    "inputs": {
-    "firms_hotspots": 1769.0,
+    "firms_hotspots": 2757.0,
     "news_items": 2.0,
     "gdelt_strike_vol": 0.0,
     "threat_score": 97.0
@@ -2343,27 +2583,27 @@
    "orbits": [],
    "anomalies": [],
    "model_p": null,
-   "score": 0.4,
+   "score": 4.0,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": []
   },
   {
-   "id": "lebanon-syria",
-   "name_it": "Siria / Libano",
-   "lat": 34.3,
-   "lon": 36.5,
-   "radius_km": 320,
-   "rule_score": 0.0,
+   "id": "ukraine",
+   "name_it": "Ucraina",
+   "lat": 48.5,
+   "lon": 35.0,
+   "radius_km": 650,
+   "rule_score": 1.0,
    "indicators": [
     {
      "id": "tanker_surge",
      "name_it": "Surge di aerocisterne",
      "value": 0.0,
-     "baseline_mean": 1.0,
-     "baseline_std": 1.13,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
      "baseline_days": 45,
-     "z": -0.89,
+     "z": 0.0,
      "active": false,
      "weight": 3.0,
      "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
@@ -2384,10 +2624,10 @@
      "id": "isr_surge",
      "name_it": "Surge ISR",
      "value": 0.0,
-     "baseline_mean": 0.64,
-     "baseline_std": 1.03,
+     "baseline_mean": 0.31,
+     "baseline_std": 0.47,
      "baseline_days": 45,
-     "z": -0.63,
+     "z": -0.56,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -2396,10 +2636,10 @@
      "id": "fighter_mass",
      "name_it": "Massa di caccia",
      "value": 0.0,
-     "baseline_mean": 0.02,
-     "baseline_std": 0.15,
+     "baseline_mean": 0.0,
+     "baseline_std": 0.0,
      "baseline_days": 45,
-     "z": -0.04,
+     "z": 0.0,
      "active": false,
      "weight": 2.5,
      "why_it": "Caccia in numero anomalo nel teatro: pattugliamento offensivo o scorta a un pacchetto."
@@ -2419,11 +2659,11 @@
     {
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
-     "value": 2.0,
-     "baseline_mean": 2.8,
-     "baseline_std": 1.62,
+     "value": 0.0,
+     "baseline_mean": 0.18,
+     "baseline_std": 0.44,
      "baseline_days": 45,
-     "z": -0.48,
+     "z": -0.36,
      "active": false,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
@@ -2431,11 +2671,11 @@
     {
      "id": "staging_mass",
      "name_it": "Massa in staging",
-     "value": 9.0,
-     "baseline_mean": 16.42,
-     "baseline_std": 4.0,
+     "value": 59.0,
+     "baseline_mean": 64.24,
+     "baseline_std": 14.88,
      "baseline_days": 45,
-     "z": -1.83,
+     "z": -0.35,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -2443,11 +2683,11 @@
     {
      "id": "new_actors",
      "name_it": "Nuovi attori",
-     "value": 3.0,
-     "baseline_mean": 5.22,
-     "baseline_std": 1.62,
+     "value": 0.0,
+     "baseline_mean": 0.82,
+     "baseline_std": 0.86,
      "baseline_days": 45,
-     "z": -0.97,
+     "z": -0.91,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -2456,10 +2696,10 @@
      "id": "night_ops",
      "name_it": "Attivita' notturna",
      "value": 0.0,
-     "baseline_mean": 0.08,
-     "baseline_std": 0.12,
+     "baseline_mean": 0.06,
+     "baseline_std": 0.21,
      "baseline_days": 45,
-     "z": -0.16,
+     "z": -0.11,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -2467,11 +2707,11 @@
     {
      "id": "news_velocity",
      "name_it": "Velocita' notizie (colpi)",
-     "value": 0.04,
-     "baseline_mean": 0.05,
-     "baseline_std": 0.05,
+     "value": 0.0,
+     "baseline_mean": 0.02,
+     "baseline_std": 0.04,
      "baseline_days": 45,
-     "z": -0.02,
+     "z": -0.04,
      "active": false,
      "weight": 1.5,
      "why_it": "Il volume globale di articoli su attacchi nel teatro accelera rispetto alla sua norma."
@@ -2479,11 +2719,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 48.0,
-     "baseline_mean": 137.05,
-     "baseline_std": 49.54,
-     "baseline_days": 22,
-     "z": -1.8,
+     "value": 31.0,
+     "baseline_mean": 48.87,
+     "baseline_std": 31.51,
+     "baseline_days": 23,
+     "z": -0.57,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -2491,11 +2731,11 @@
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 1.0,
-     "baseline_mean": 1.79,
-     "baseline_std": 1.28,
-     "baseline_days": 24,
-     "z": -0.59,
+     "value": 35.0,
+     "baseline_mean": 27.04,
+     "baseline_std": 11.93,
+     "baseline_days": 25,
+     "z": 0.67,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -2514,33 +2754,101 @@
     }
    ],
    "counts": {
-    "all": 11,
-    "approach_all": 9,
-    "transport": 2,
+    "approach_all": 59,
     "fighter": 0,
     "bomber": 0,
     "tanker": 0,
     "awacs": 0,
     "isr": 0,
-    "helicopter": 0
+    "transport": 0,
+    "helicopter": 0,
+    "all": 0
    },
-   "nations": [
-    "SAU",
-    "UNK",
-    "USA"
-   ],
+   "nations": [],
    "inputs": {
-    "firms_hotspots": 48.0,
-    "news_items": 1.0,
-    "gdelt_strike_vol": 0.044533333333333334,
-    "threat_score": 99.0
+    "firms_hotspots": 31.0,
+    "news_items": 35.0,
+    "gdelt_strike_vol": 0.0,
+    "threat_score": 100.0
    },
    "data_status": "ok",
    "strike_packages": [],
-   "orbits": [],
-   "anomalies": [],
+   "orbits": [
+    {
+     "hex": "3b7546",
+     "callsign": "CHAMA26",
+     "role": "isr",
+     "nation": "FRA",
+     "zone": "ukraine",
+     "lat": 43.681,
+     "lon": 29.06,
+     "samples": 2
+    }
+   ],
+   "anomalies": [
+    {
+     "hex": "14f126",
+     "callsign": "30529",
+     "type_code": "A148",
+     "role": "unknown",
+     "nation": "RUS",
+     "zone": "ukraine",
+     "lat": 55.436,
+     "lon": 38.3605,
+     "home_base": null,
+     "n_days": 35,
+     "reasons_it": [
+      "orario inconsueto (01Z, 5/137 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "3b7546",
+     "callsign": "CHAMA26",
+     "type_code": "B350",
+     "role": "isr",
+     "nation": "FRA",
+     "zone": "ukraine",
+     "lat": 43.9907,
+     "lon": 28.6881,
+     "home_base": "BA 113 Saint-Dizier",
+     "n_days": 26,
+     "reasons_it": [
+      "orario inconsueto (20Z, 5/354 osservazioni storiche)"
+     ]
+    },
+    {
+     "hex": "45f426",
+     "callsign": "DAF8063",
+     "type_code": "CL60",
+     "role": "isr_biz",
+     "nation": "DNK",
+     "zone": "ukraine",
+     "lat": 50.1129,
+     "lon": 22.0287,
+     "home_base": null,
+     "n_days": 14,
+     "reasons_it": [
+      "mai visto in ukraine (abituale: nato-baltic)"
+     ]
+    },
+    {
+     "hex": "3b77ef",
+     "callsign": "CTM3810",
+     "type_code": "TBM7",
+     "role": "transport",
+     "nation": "FRA",
+     "zone": "ukraine",
+     "lat": 50.1202,
+     "lon": 21.6893,
+     "home_base": null,
+     "n_days": 13,
+     "reasons_it": [
+      "mai visto in ukraine (abituale: nessun teatro)"
+     ]
+    }
+   ],
    "model_p": null,
-   "score": 0.0,
+   "score": 1.0,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": []
@@ -2551,16 +2859,16 @@
    "lat": 27.0,
    "lon": 52.0,
    "radius_km": 750,
-   "rule_score": 0.0,
+   "rule_score": 0.6,
    "indicators": [
     {
      "id": "tanker_surge",
      "name_it": "Surge di aerocisterne",
      "value": 2.0,
-     "baseline_mean": 3.4,
-     "baseline_std": 1.56,
+     "baseline_mean": 3.36,
+     "baseline_std": 1.54,
      "baseline_days": 45,
-     "z": -0.76,
+     "z": -0.74,
      "active": false,
      "weight": 3.0,
      "why_it": "Le cisterne in orbita sono il collo di bottiglia di ogni pacchetto d'attacco a lungo raggio: piu' cisterne del normale = piu' caccia armati in attesa."
@@ -2580,11 +2888,11 @@
     {
      "id": "isr_surge",
      "name_it": "Surge ISR",
-     "value": 1.0,
+     "value": 0.0,
      "baseline_mean": 2.73,
      "baseline_std": 1.75,
      "baseline_days": 45,
-     "z": -0.99,
+     "z": -1.56,
      "active": false,
      "weight": 2.0,
      "why_it": "Piu' piattaforme di sorveglianza del solito: raccolta di target e valutazione difese prima di colpire."
@@ -2616,11 +2924,11 @@
     {
      "id": "transport_inflow",
      "name_it": "Afflusso di trasporti",
-     "value": 6.0,
-     "baseline_mean": 13.07,
-     "baseline_std": 4.24,
+     "value": 3.0,
+     "baseline_mean": 12.87,
+     "baseline_std": 4.31,
      "baseline_days": 45,
-     "z": -1.67,
+     "z": -2.29,
      "active": false,
      "weight": 1.5,
      "why_it": "Ponte logistico verso il teatro: munizioni, personale, ricambi. Precede di giorni un'operazione sostenuta."
@@ -2628,11 +2936,11 @@
     {
      "id": "staging_mass",
      "name_it": "Massa in staging",
-     "value": 2.0,
-     "baseline_mean": 4.69,
-     "baseline_std": 2.22,
+     "value": 1.0,
+     "baseline_mean": 4.67,
+     "baseline_std": 2.25,
      "baseline_days": 45,
-     "z": -1.21,
+     "z": -1.63,
      "active": false,
      "weight": 1.5,
      "why_it": "Velivoli che si accumulano nell'anello di avvicinamento (basi avanzate) senza entrare nel teatro."
@@ -2641,10 +2949,10 @@
      "id": "new_actors",
      "name_it": "Nuovi attori",
      "value": 8.0,
-     "baseline_mean": 9.82,
-     "baseline_std": 1.97,
+     "baseline_mean": 9.76,
+     "baseline_std": 1.94,
      "baseline_days": 45,
-     "z": -0.58,
+     "z": -0.56,
      "active": false,
      "weight": 1.0,
      "why_it": "Bandiere nuove nel teatro: allargamento della coalizione o intervento di un terzo."
@@ -2652,11 +2960,11 @@
     {
      "id": "night_ops",
      "name_it": "Attivita' notturna",
-     "value": 0.04,
+     "value": 0.23,
      "baseline_mean": 0.13,
      "baseline_std": 0.09,
      "baseline_days": 45,
-     "z": -0.18,
+     "z": 0.2,
      "active": false,
      "weight": 1.0,
      "why_it": "Quota anomala di attivita' nelle ore notturne locali: profilo tipico di operazioni reali, non di addestramento."
@@ -2676,11 +2984,11 @@
     {
      "id": "thermal_surge",
      "name_it": "Surge termico (FIRMS)",
-     "value": 448.0,
-     "baseline_mean": 706.27,
-     "baseline_std": 214.16,
-     "baseline_days": 22,
-     "z": -1.21,
+     "value": 385.0,
+     "baseline_mean": 695.04,
+     "baseline_std": 216.05,
+     "baseline_days": 23,
+     "z": -1.44,
      "active": false,
      "weight": 2.0,
      "why_it": "Hotspot termici VIIRS nel teatro sopra la norma del teatro stesso: colpi, incendi da combattimento, depositi. Tre satelliti NASA; contano solo i giorni in cui la fonte ha risposto, quindi la baseline parte dopo 5 giorni di dati."
@@ -2688,11 +2996,11 @@
     {
      "id": "news_rss_velocity",
      "name_it": "Velocita' notizie (RSS)",
-     "value": 9.0,
-     "baseline_mean": 11.58,
-     "baseline_std": 6.57,
-     "baseline_days": 24,
-     "z": -0.39,
+     "value": 13.0,
+     "baseline_mean": 11.48,
+     "baseline_std": 6.45,
+     "baseline_days": 25,
+     "z": 0.24,
      "active": false,
      "weight": 1.0,
      "why_it": "Numero di notizie dei feed OSINT e mainstream attribuite al teatro nel giorno, sopra la norma del teatro."
@@ -2711,29 +3019,29 @@
     }
    ],
    "counts": {
-    "all": 39,
+    "all": 23,
     "tanker": 2,
-    "transport": 6,
-    "isr": 1,
-    "helicopter": 3,
-    "approach_all": 2,
+    "helicopter": 5,
+    "transport": 3,
+    "approach_all": 1,
     "fighter": 0,
     "bomber": 0,
-    "awacs": 0
+    "awacs": 0,
+    "isr": 0
    },
    "nations": [
     "ARE",
     "AUS",
-    "IDN",
+    "IRQ",
     "KWT",
-    "SAU",
+    "QAT",
     "UK",
     "UNK",
     "USA"
    ],
    "inputs": {
-    "firms_hotspots": 448.0,
-    "news_items": 9.0,
+    "firms_hotspots": 385.0,
+    "news_items": 13.0,
     "gdelt_strike_vol": 0.0,
     "threat_score": 100.0
    },
@@ -2741,75 +3049,60 @@
    "strike_packages": [],
    "orbits": [
     {
-     "hex": "43c6f8",
-     "callsign": "LION01",
-     "role": "tanker",
-     "nation": "UK",
-     "zone": "iran-gulf",
-     "lat": 25.119,
-     "lon": 51.668,
-     "samples": 22
-    },
-    {
      "hex": "896c3c",
      "callsign": "ZABEEL04",
      "role": "tanker",
      "nation": "ARE",
      "zone": "iran-gulf",
-     "lat": 24.696,
-     "lon": 55.419,
-     "samples": 19
+     "lat": 24.759,
+     "lon": 55.321,
+     "samples": 20
+    },
+    {
+     "hex": "43c6f8",
+     "callsign": "LION01",
+     "role": "tanker",
+     "nation": "UK",
+     "zone": "iran-gulf",
+     "lat": 25.179,
+     "lon": 51.683,
+     "samples": 6
     }
    ],
    "anomalies": [
     {
-     "hex": "8a09e2",
-     "callsign": "FLCN04",
-     "type_code": "FA8X",
-     "role": "unknown",
-     "nation": "IDN",
-     "zone": "iran-gulf",
-     "lat": 24.3651,
-     "lon": 54.7468,
-     "home_base": null,
-     "n_days": 35,
-     "reasons_it": [
-      "orario inconsueto (15Z, 0/170 osservazioni storiche)"
-     ]
-    },
-    {
-     "hex": "896572",
-     "callsign": "",
-     "type_code": "B789",
+     "hex": "896430",
+     "callsign": "DUB9",
+     "type_code": "B738",
      "role": "unknown",
      "nation": "ARE",
      "zone": "iran-gulf",
-     "lat": 24.4491,
-     "lon": 54.6578,
-     "home_base": "Camp Bondsteel",
-     "n_days": 12,
+     "lat": 28.544,
+     "lon": 48.2676,
+     "home_base": "Prince Sultan AB",
+     "n_days": 13,
      "reasons_it": [
-      "orario inconsueto (07Z, 6/163 osservazioni storiche)"
+      "orario inconsueto (21Z, 3/133 osservazioni storiche)"
      ]
     },
     {
-     "hex": "710203",
-     "callsign": "HZKSGA",
-     "type_code": "GLF4",
-     "role": "vip",
-     "nation": "SAU",
+     "hex": "7c6aee",
+     "callsign": "ASY930",
+     "type_code": "SF34",
+     "role": "unknown",
+     "nation": "AUS",
      "zone": "iran-gulf",
-     "lat": 24.9475,
-     "lon": 46.476,
-     "home_base": null,
-     "n_days": 9,
+     "lat": 26.9126,
+     "lon": 50.7342,
+     "home_base": "Al Dhafra AB",
+     "n_days": 12,
      "reasons_it": [
-      "orario inconsueto (08Z, 1/41 osservazioni storiche)"
+      "orario inconsueto (11Z, 3/75 osservazioni storiche)"
      ]
     }
    ],
    "model_p": null,
-   "score": 0.0,
+   "score": 0.6,
    "level": "quiet",
    "level_it": "nessuna anomalia rispetto alla norma del teatro",
    "active_indicators": []
@@ -2817,318 +3110,677 @@
  ],
  "global_strike_packages": [
   {
-   "ts": "2026-11-30T15:45:28Z",
+   "ts": "2026-12-01T14:47:49Z",
    "zone": null,
-   "anchor_tanker": "TARTN19",
-   "lat": 53.23,
-   "lon": 0.9289,
-   "fighters": 8,
+   "anchor_tanker": "TARTN28",
+   "lat": 53.4313,
+   "lon": 0.5416,
+   "fighters": 7,
    "bombers": 0,
    "c2": [
-    "GOOSE11"
+    "MONTY57",
+    "VANTG48"
    ],
    "nations": [
+    "DEU",
+    "FRA",
+    "NLD",
     "UK"
    ],
    "members": [
     {
-     "hex": "43c6f9",
-     "callsign": "TARTN19",
+     "hex": "43c6f7",
+     "callsign": "TARTN28",
      "role": "tanker_mrtt"
     },
     {
-     "hex": "43c792",
-     "callsign": "TYPHOO18",
+     "hex": "43c7a6",
+     "callsign": "HAVOC031",
      "role": "fighter"
     },
     {
      "hex": "43c791",
-     "callsign": "RAZOR011",
+     "callsign": "HAVOC032",
      "role": "fighter"
     },
     {
-     "hex": "43c794",
-     "callsign": "RAZOR012",
+     "hex": "43c7a2",
+     "callsign": "HAVOC033",
      "role": "fighter"
     },
     {
-     "hex": "43c739",
-     "callsign": "CHAOS031",
+     "hex": "43c6de",
+     "callsign": "VANDAL21",
      "role": "fighter"
     },
     {
-     "hex": "43c7b0",
-     "callsign": "CHAOS032",
+     "hex": "43c60a",
+     "callsign": "",
      "role": "fighter"
     },
     {
-     "hex": "43c7ad",
-     "callsign": "RAMPAG42",
+     "hex": "43c60b",
+     "callsign": "WARLOR42",
      "role": "fighter"
     },
     {
-     "hex": "43c6db",
-     "callsign": "TYRANT21",
+     "hex": "43c744",
+     "callsign": "",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c908",
+     "callsign": "MONTY57",
+     "role": "isr"
+    },
+    {
+     "hex": "43c2b4",
+     "callsign": "VANTG48",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T15:31:47Z",
+   "zone": null,
+   "anchor_tanker": "ae04ff",
+   "lat": 53.5625,
+   "lon": 0.0179,
+   "fighters": 7,
+   "bombers": 0,
+   "c2": [
+    "VANTG48",
+    "WAD46"
+   ],
+   "nations": [
+    "UK",
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae04ff",
+     "callsign": "",
+     "role": "tanker"
+    },
+    {
+     "hex": "43c740",
+     "callsign": "WARLOR51",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c791",
+     "callsign": "HAVOC032",
      "role": "fighter"
     },
     {
      "hex": "43c7a6",
-     "callsign": "TYRANT22",
+     "callsign": "HAVOC031",
      "role": "fighter"
     },
     {
-     "hex": "43c39d",
-     "callsign": "GOOSE11",
-     "role": "isr"
-    }
-   ]
-  },
-  {
-   "ts": "2026-11-30T10:15:14Z",
-   "zone": null,
-   "anchor_tanker": "RRR2140",
-   "lat": 51.4019,
-   "lon": -1.3627,
-   "fighters": 4,
-   "bombers": 0,
-   "c2": [
-    "MONTY48",
-    "SCARB46",
-    "THNDR02"
-   ],
-   "nations": [
-    "UK",
-    "UNK",
-    "USA"
-   ],
-   "members": [
-    {
-     "hex": "43c6f6",
-     "callsign": "RRR2140",
-     "role": "tanker_mrtt"
-    },
-    {
-     "hex": "43c740",
-     "callsign": "COBRA202",
+     "hex": "43c7a2",
+     "callsign": "HAVOC033",
      "role": "fighter"
     },
     {
-     "hex": "43c6d8",
-     "callsign": "COBRA201",
+     "hex": "43c60b",
+     "callsign": "WARLOR42",
      "role": "fighter"
     },
     {
-     "hex": "43c6dd",
-     "callsign": "GUNFTR12",
+     "hex": "43c706",
+     "callsign": "",
      "role": "fighter"
     },
     {
-     "hex": "43c73e",
-     "callsign": "GUNFTR11",
+     "hex": "43c744",
+     "callsign": "",
      "role": "fighter"
     },
     {
      "hex": "43c2b4",
-     "callsign": "MONTY48",
+     "callsign": "VANTG48",
      "role": "isr"
     },
     {
      "hex": "43c2b2",
-     "callsign": "SCARB46",
-     "role": "isr"
-    },
-    {
-     "hex": "43c91e",
-     "callsign": "THNDR02",
+     "callsign": "WAD46",
      "role": "isr"
     }
    ]
   },
   {
-   "ts": "2026-11-30T13:18:07Z",
+   "ts": "2026-12-01T10:45:31Z",
    "zone": null,
-   "anchor_tanker": "MMF10",
-   "lat": 51.9855,
-   "lon": 7.0388,
-   "fighters": 0,
-   "bombers": 1,
+   "anchor_tanker": "TARTN29",
+   "lat": 53.3801,
+   "lon": 1.6326,
+   "fighters": 6,
+   "bombers": 0,
    "c2": [
-    "RRR7230"
+    "JAVLN14",
+    "CAPTR21",
+    "WAD46"
    ],
    "nations": [
     "BEL",
-    "DEU",
+    "CAN",
+    "FRA",
     "NLD",
-    "UK",
-    "UNK"
-   ],
-   "members": [
-    {
-     "hex": "480c49",
-     "callsign": "MMF10",
-     "role": "tanker"
-    },
-    {
-     "hex": "3ebce5",
-     "callsign": "BONES",
-     "role": "bomber"
-    },
-    {
-     "hex": "43c38c",
-     "callsign": "RRR7230",
-     "role": "isr"
-    }
-   ]
-  },
-  {
-   "ts": "2026-11-30T13:18:07Z",
-   "zone": null,
-   "anchor_tanker": "RRR2106",
-   "lat": 52.8431,
-   "lon": 7.4899,
-   "fighters": 0,
-   "bombers": 1,
-   "c2": [
-    "DRAGN11",
-    "RRR7230"
-   ],
-   "nations": [
-    "BEL",
-    "DEU",
-    "NLD",
-    "UK",
-    "UNK",
-    "USA"
+    "UK"
    ],
    "members": [
     {
      "hex": "43c6fb",
-     "callsign": "RRR2106",
+     "callsign": "TARTN29",
      "role": "tanker_mrtt"
     },
     {
-     "hex": "3ebce5",
-     "callsign": "BONES",
+     "hex": "43c6d8",
+     "callsign": "COBRA022",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c73d",
+     "callsign": "",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c60a",
+     "callsign": "GNFTR032",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c7a6",
+     "callsign": "HAVOC011",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c60b",
+     "callsign": "GNFTR032",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c706",
+     "callsign": "RRR2224",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c966",
+     "callsign": "JAVLN14",
+     "role": "isr"
+    },
+    {
+     "hex": "43c965",
+     "callsign": "CAPTR21",
+     "role": "isr"
+    },
+    {
+     "hex": "43c2b2",
+     "callsign": "WAD46",
+     "role": "isr"
+    },
+    {
+     "hex": "43c2b4",
+     "callsign": "SRPNT48",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T14:32:44Z",
+   "zone": null,
+   "anchor_tanker": "FAF4137",
+   "lat": 51.8982,
+   "lon": -1.3468,
+   "fighters": 4,
+   "bombers": 0,
+   "c2": [
+    "MONTY57",
+    "VANTG48"
+   ],
+   "nations": [
+    "DEU",
+    "FRA",
+    "UK"
+   ],
+   "members": [
+    {
+     "hex": "3b7568",
+     "callsign": "FAF4137",
+     "role": "tanker_mrtt"
+    },
+    {
+     "hex": "43c60b",
+     "callsign": "WARLOR42",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c6de",
+     "callsign": "VANDAL21",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c744",
+     "callsign": "",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c706",
+     "callsign": "",
+     "role": "fighter"
+    },
+    {
+     "hex": "43c908",
+     "callsign": "MONTY57",
+     "role": "isr"
+    },
+    {
+     "hex": "43c2b4",
+     "callsign": "VANTG48",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T17:08:48Z",
+   "zone": null,
+   "anchor_tanker": "WYLIE21",
+   "lat": 36.8835,
+   "lon": -93.7109,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "PAT401"
+   ],
+   "nations": [
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae05af",
+     "callsign": "WYLIE21",
+     "role": "tanker"
+    },
+    {
+     "hex": "ae5888",
+     "callsign": "00000000",
      "role": "bomber"
     },
     {
-     "hex": "ae08ee",
-     "callsign": "DRAGN11",
+     "hex": "ae03f3",
+     "callsign": "PAT401",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T17:08:48Z",
+   "zone": null,
+   "anchor_tanker": "OILER25",
+   "lat": 35.2563,
+   "lon": -96.0597,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "PAT401"
+   ],
+   "nations": [
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae0660",
+     "callsign": "OILER25",
+     "role": "tanker"
+    },
+    {
+     "hex": "ae5888",
+     "callsign": "00000000",
+     "role": "bomber"
+    },
+    {
+     "hex": "ae03f3",
+     "callsign": "PAT401",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T18:04:13Z",
+   "zone": null,
+   "anchor_tanker": "ae0139",
+   "lat": 34.9565,
+   "lon": -90.5475,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "TALON61",
+    "BOBCT61",
+    "ae630c"
+   ],
+   "nations": [
+    "BRA",
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae0139",
+     "callsign": "",
+     "role": "tanker"
+    },
+    {
+     "hex": "adff70",
+     "callsign": "BONES32",
+     "role": "bomber"
+    },
+    {
+     "hex": "ae62e7",
+     "callsign": "TALON61",
      "role": "isr"
     },
     {
-     "hex": "43c38c",
-     "callsign": "RRR7230",
+     "hex": "ae62d0",
+     "callsign": "BOBCT61",
      "role": "isr"
+    },
+    {
+     "hex": "ae630c",
+     "callsign": "",
+     "role": "isr"
+    },
+    {
+     "hex": "ae62c6",
+     "callsign": "BOBCT85",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T18:04:13Z",
+   "zone": null,
+   "anchor_tanker": "ae04b2",
+   "lat": 32.058,
+   "lon": -87.6857,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "TALON61",
+    "BOBCT61",
+    "ae630c"
+   ],
+   "nations": [
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae04b2",
+     "callsign": "",
+     "role": "tanker"
+    },
+    {
+     "hex": "adff70",
+     "callsign": "BONES32",
+     "role": "bomber"
+    },
+    {
+     "hex": "ae62e7",
+     "callsign": "TALON61",
+     "role": "isr"
+    },
+    {
+     "hex": "ae62d0",
+     "callsign": "BOBCT61",
+     "role": "isr"
+    },
+    {
+     "hex": "ae630c",
+     "callsign": "",
+     "role": "isr"
+    },
+    {
+     "hex": "ae08fb",
+     "callsign": "PAT151",
+     "role": "isr"
+    },
+    {
+     "hex": "ae4ec9",
+     "callsign": "",
+     "role": "isr"
+    },
+    {
+     "hex": "ae5774",
+     "callsign": "WING64",
+     "role": "isr"
+    },
+    {
+     "hex": "ae62c6",
+     "callsign": "BOBCT85",
+     "role": "isr"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T19:35:36Z",
+   "zone": null,
+   "anchor_tanker": "ae0148",
+   "lat": 35.4655,
+   "lon": -97.2002,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "PAT401",
+    "SNTRY60"
+   ],
+   "nations": [
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae0148",
+     "callsign": "",
+     "role": "tanker"
+    },
+    {
+     "hex": "ae5887",
+     "callsign": "00000000",
+     "role": "bomber"
+    },
+    {
+     "hex": "ae03f3",
+     "callsign": "PAT401",
+     "role": "isr"
+    },
+    {
+     "hex": "ae11eb",
+     "callsign": "SNTRY60",
+     "role": "awacs"
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T19:49:20Z",
+   "zone": null,
+   "anchor_tanker": "NITRO62",
+   "lat": 34.7926,
+   "lon": -99.2753,
+   "fighters": 0,
+   "bombers": 1,
+   "c2": [
+    "SNTRY60"
+   ],
+   "nations": [
+    "USA"
+   ],
+   "members": [
+    {
+     "hex": "ae0137",
+     "callsign": "NITRO62",
+     "role": "tanker"
+    },
+    {
+     "hex": "ae5887",
+     "callsign": "00000000",
+     "role": "bomber"
+    },
+    {
+     "hex": "ae11eb",
+     "callsign": "SNTRY60",
+     "role": "awacs"
     }
    ]
   }
  ],
  "global_anomalies": [
   {
-   "hex": "adfe70",
-   "callsign": "RCH153",
-   "type_code": "C130",
-   "role": "transport",
-   "nation": "USA",
-   "zone": "ukraine",
-   "lat": 48.0168,
-   "lon": 18.4284,
+   "hex": "801486",
+   "callsign": "",
+   "type_code": "D228",
+   "role": "unknown",
+   "nation": "IND",
+   "zone": "myanmar",
+   "lat": 25.0009,
+   "lon": 92.8826,
    "home_base": null,
    "n_days": 5,
    "reasons_it": [
-    "mai visto in ukraine (abituale: nessun teatro)",
-    "orario inconsueto (13Z, 1/21 osservazioni storiche)"
+    "mai visto in myanmar (abituale: nessun teatro)",
+    "orario inconsueto (02Z, 0/13 osservazioni storiche)"
    ]
   },
   {
-   "hex": "4984b5",
-   "callsign": "CEF234",
-   "type_code": "C295",
-   "role": "transport",
-   "nation": "CZE",
-   "zone": "nato-baltic",
-   "lat": 50.1213,
-   "lon": 14.5349,
-   "home_base": "Grafenwoehr",
-   "n_days": 42,
-   "reasons_it": [
-    "orario inconsueto (02Z, 2/605 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "881bba",
-   "callsign": "SNY302",
-   "type_code": "DA40",
+   "hex": "88140f",
+   "callsign": "CBY01",
+   "type_code": "AT76",
    "role": "unknown",
    "nation": "UNK",
    "zone": "myanmar",
-   "lat": 14.033,
-   "lon": 100.394,
+   "lat": 18.8438,
+   "lon": 98.9896,
    "home_base": null,
-   "n_days": 39,
+   "n_days": 47,
    "reasons_it": [
-    "orario inconsueto (10Z, 0/212 osservazioni storiche)"
+    "orario inconsueto (13Z, 1/292 osservazioni storiche)"
    ]
   },
   {
-   "hex": "8a09e2",
-   "callsign": "FLCN04",
-   "type_code": "FA8X",
+   "hex": "3b7568",
+   "callsign": "FAF4137",
+   "type_code": "A332",
+   "role": "tanker_mrtt",
+   "nation": "FRA",
+   "zone": "arctic",
+   "lat": 60.1309,
+   "lon": -11.4031,
+   "home_base": null,
+   "n_days": 38,
+   "reasons_it": [
+    "mai visto in arctic (abituale: iran-gulf, lebanon-syria, nato-baltic, gaza)"
+   ]
+  },
+  {
+   "hex": "adfd6d",
+   "callsign": "",
+   "type_code": "SW4",
    "role": "unknown",
-   "nation": "IDN",
-   "zone": "iran-gulf",
-   "lat": 24.3651,
-   "lon": 54.7468,
-   "home_base": null,
-   "n_days": 35,
-   "reasons_it": [
-    "orario inconsueto (15Z, 0/170 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "ae11fa",
-   "callsign": "BOXER49",
-   "type_code": "B737",
-   "role": "transport",
    "nation": "USA",
-   "zone": "nato-baltic",
-   "lat": 60.5455,
-   "lon": 10.0141,
+   "zone": "lebanon-syria",
+   "lat": 35.1651,
+   "lon": 30.1072,
    "home_base": null,
-   "n_days": 35,
+   "n_days": 38,
    "reasons_it": [
-    "orario inconsueto (04Z, 17/394 osservazioni storiche)"
+    "mai visto in lebanon-syria (abituale: ukraine, arctic, nato-baltic)"
    ]
   },
   {
-   "hex": "8002fb",
-   "callsign": "VUAVC",
-   "type_code": "B737",
-   "role": "transport",
-   "nation": "IND",
-   "zone": "myanmar",
-   "lat": 25.22,
-   "lon": 92.6125,
-   "home_base": "Agra AB",
-   "n_days": 32,
-   "reasons_it": [
-    "mai visto in myanmar (abituale: nessun teatro)"
-   ]
-  },
-  {
-   "hex": "ae2208",
-   "callsign": "HERKY61",
+   "hex": "478115",
+   "callsign": "HUSKY31",
    "type_code": "C30J",
    "role": "transport",
-   "nation": "USA",
+   "nation": "NOR",
    "zone": "arctic",
-   "lat": 63.0803,
-   "lon": -19.0692,
-   "home_base": "Büchel AB",
-   "n_days": 23,
+   "lat": 62.4019,
+   "lon": 10.0924,
+   "home_base": "Rygge AB",
+   "n_days": 37,
    "reasons_it": [
-    "mai visto in arctic (abituale: ukraine, nato-baltic)"
+    "orario inconsueto (22Z, 4/556 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "508003",
+   "callsign": "ADB5587",
+   "type_code": "A124",
+   "role": "transport",
+   "nation": "UKR",
+   "zone": "nato-baltic",
+   "lat": 52.1325,
+   "lon": 10.2871,
+   "home_base": null,
+   "n_days": 37,
+   "reasons_it": [
+    "orario inconsueto (18Z, 11/252 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "14f126",
+   "callsign": "30529",
+   "type_code": "A148",
+   "role": "unknown",
+   "nation": "RUS",
+   "zone": "ukraine",
+   "lat": 55.436,
+   "lon": 38.3605,
+   "home_base": null,
+   "n_days": 35,
+   "reasons_it": [
+    "orario inconsueto (01Z, 5/137 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "ae0878",
+   "callsign": "CATS22",
+   "type_code": "BE20",
+   "role": "isr",
+   "nation": "USA",
+   "zone": "taiwan",
+   "lat": 26.0386,
+   "lon": 128.0097,
+   "home_base": "Kunsan AB",
+   "n_days": 26,
+   "reasons_it": [
+    "orario inconsueto (10Z, 16/346 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "3b7546",
+   "callsign": "CHAMA26",
+   "type_code": "B350",
+   "role": "isr",
+   "nation": "FRA",
+   "zone": "ukraine",
+   "lat": 43.9907,
+   "lon": 28.6881,
+   "home_base": "BA 113 Saint-Dizier",
+   "n_days": 26,
+   "reasons_it": [
+    "orario inconsueto (20Z, 5/354 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "7a3854",
+   "callsign": "",
+   "type_code": "B738",
+   "role": "unknown",
+   "nation": "CHN",
+   "zone": "taiwan",
+   "lat": 30.8784,
+   "lon": 117.2545,
+   "home_base": null,
+   "n_days": 24,
+   "reasons_it": [
+    "mai visto in taiwan (abituale: nessun teatro)"
    ]
   },
   {
@@ -3138,117 +3790,72 @@
    "role": "transport",
    "nation": "CZE",
    "zone": "gaza",
-   "lat": 30.7196,
-   "lon": 35.2536,
+   "lat": 31.5809,
+   "lon": 34.8791,
    "home_base": null,
-   "n_days": 21,
+   "n_days": 22,
    "reasons_it": [
-    "orario inconsueto (05Z, 6/157 osservazioni storiche)"
+    "orario inconsueto (17Z, 2/160 osservazioni storiche)"
    ]
   },
   {
-   "hex": "478132",
-   "callsign": "SAVER30",
+   "hex": "881b65",
+   "callsign": "LKY605",
+   "type_code": "C130",
+   "role": "transport",
+   "nation": "UNK",
+   "zone": "myanmar",
+   "lat": 14.9395,
+   "lon": 100.6576,
+   "home_base": null,
+   "n_days": 20,
+   "reasons_it": [
+    "orario inconsueto (13Z, 4/117 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "478130",
+   "callsign": "SAVER70",
    "type_code": "EH10",
    "role": "helicopter",
    "nation": "NOR",
    "zone": "arctic",
-   "lat": 69.7552,
-   "lon": 19.9671,
-   "home_base": "Bodø AB",
-   "n_days": 17,
-   "reasons_it": [
-    "orario inconsueto (00Z, 1/72 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "e401d0",
-   "callsign": "PTZNA",
-   "type_code": "E550",
-   "role": "unknown",
-   "nation": "BRA",
-   "zone": "korea",
-   "lat": 37.2923,
-   "lon": 127.315,
+   "lat": 60.5429,
+   "lon": 4.8665,
    "home_base": null,
-   "n_days": 14,
+   "n_days": 19,
    "reasons_it": [
-    "orario inconsueto (05Z, 0/163 osservazioni storiche)"
+    "orario inconsueto (12Z, 3/64 osservazioni storiche)"
    ]
   },
   {
-   "hex": "896572",
+   "hex": "ae079f",
    "callsign": "",
-   "type_code": "B789",
-   "role": "unknown",
-   "nation": "ARE",
-   "zone": "iran-gulf",
-   "lat": 24.4491,
-   "lon": 54.6578,
-   "home_base": "Camp Bondsteel",
-   "n_days": 12,
-   "reasons_it": [
-    "orario inconsueto (07Z, 6/163 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "3ffb97",
-   "callsign": "DMIPY",
-   "type_code": "SD2",
-   "role": "unknown",
-   "nation": "DEU",
-   "zone": "nato-baltic",
-   "lat": 52.8045,
-   "lon": 13.6266,
-   "home_base": null,
-   "n_days": 10,
-   "reasons_it": [
-    "orario inconsueto (07Z, 2/65 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "710203",
-   "callsign": "HZKSGA",
-   "type_code": "GLF4",
-   "role": "vip",
-   "nation": "SAU",
-   "zone": "iran-gulf",
-   "lat": 24.9475,
-   "lon": 46.476,
-   "home_base": null,
-   "n_days": 9,
-   "reasons_it": [
-    "orario inconsueto (08Z, 1/41 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "45f42b",
-   "callsign": "DAF8035",
-   "type_code": "C30J",
-   "role": "transport",
-   "nation": "DNK",
-   "zone": "nato-baltic",
-   "lat": 57.0435,
-   "lon": 9.9829,
-   "home_base": null,
-   "n_days": 6,
-   "reasons_it": [
-    "orario inconsueto (04Z, 0/57 osservazioni storiche)"
-   ]
-  },
-  {
-   "hex": "ae0e5d",
-   "callsign": "MFO500A",
-   "type_code": "H60",
-   "role": "helicopter",
+   "type_code": "K35R",
+   "role": "tanker",
    "nation": "USA",
    "zone": "gaza",
-   "lat": 30.9086,
-   "lon": 34.2253,
-   "home_base": "Nevatim AFB",
-   "n_days": 5,
+   "lat": 32.1555,
+   "lon": 34.8124,
+   "home_base": null,
+   "n_days": 17,
    "reasons_it": [
-    "orario inconsueto (08Z, 0/18 osservazioni storiche)"
+    "orario inconsueto (00Z, 5/159 osservazioni storiche)"
+   ]
+  },
+  {
+   "hex": "ae0141",
+   "callsign": "",
+   "type_code": "K35R",
+   "role": "tanker",
+   "nation": "USA",
+   "zone": "taiwan",
+   "lat": 26.464,
+   "lon": 127.9755,
+   "home_base": "Ghedi AB",
+   "n_days": 15,
+   "reasons_it": [
+    "orario inconsueto (10Z, 0/26 osservazioni storiche)"
    ]
   }
  ],
@@ -3259,12 +3866,12 @@
    "type_code": "",
    "role": "unknown",
    "nation": "UNK",
-   "n_obs": 3627,
-   "n_days": 80,
+   "n_obs": 3677,
+   "n_days": 81,
    "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": null,
-   "home_dist_km": 255,
+   "home_dist_km": 259,
    "usual_callsigns": [
     "TB2T1071",
     "ZABEEL04",
@@ -3272,25 +3879,25 @@
    ],
    "zones": {
     "iran-gulf": 0.16,
-    "myanmar": 0.06,
-    "ukraine": 0.04,
-    "korea": 0.03
+    "myanmar": 0.07,
+    "korea": 0.04,
+    "ukraine": 0.04
    },
    "hours": {
-    "0": 159,
-    "1": 170,
+    "0": 164,
+    "1": 172,
     "2": 206,
-    "3": 188,
-    "4": 181,
-    "5": 171,
+    "3": 192,
+    "4": 186,
+    "5": 173,
     "6": 161,
     "7": 148,
-    "8": 155,
-    "9": 172,
-    "10": 176,
-    "11": 153,
-    "12": 143,
-    "13": 149,
+    "8": 160,
+    "9": 174,
+    "10": 178,
+    "11": 155,
+    "12": 147,
+    "13": 152,
     "14": 145,
     "15": 165,
     "16": 132,
@@ -3298,12 +3905,12 @@
     "18": 137,
     "19": 106,
     "20": 112,
-    "21": 118,
-    "22": 124,
-    "23": 127
+    "21": 122,
+    "22": 129,
+    "23": 132
    },
    "dows": {
-    "0": 499,
+    "0": 549,
     "1": 617,
     "2": 602,
     "3": 656,
@@ -3405,6 +4012,53 @@
    }
   },
   {
+   "hex": "a8b6be",
+   "reg": "N6601K",
+   "type_code": "C172",
+   "role": "transport",
+   "nation": "UNK",
+   "n_obs": 1093,
+   "n_days": 65,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-11-30",
+   "home_base": "Peterson SFB",
+   "home_dist_km": 20,
+   "usual_callsigns": [
+    "N6601K"
+   ],
+   "zones": {},
+   "hours": {
+    "0": 27,
+    "1": 8,
+    "2": 4,
+    "3": 10,
+    "4": 4,
+    "5": 4,
+    "6": 5,
+    "7": 3,
+    "13": 38,
+    "14": 95,
+    "15": 82,
+    "16": 94,
+    "17": 113,
+    "18": 101,
+    "19": 110,
+    "20": 138,
+    "21": 82,
+    "22": 79,
+    "23": 96
+   },
+   "dows": {
+    "0": 87,
+    "1": 150,
+    "2": 192,
+    "3": 189,
+    "4": 156,
+    "5": 130,
+    "6": 189
+   }
+  },
+  {
    "hex": "aaad78",
    "reg": "N7874N",
    "type_code": "C172",
@@ -3453,62 +4107,15 @@
    }
   },
   {
-   "hex": "a8b6be",
-   "reg": "N6601K",
-   "type_code": "C172",
-   "role": "transport",
-   "nation": "USA",
-   "n_obs": 1091,
-   "n_days": 64,
-   "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
-   "home_base": "Peterson SFB",
-   "home_dist_km": 20,
-   "usual_callsigns": [
-    "N6601K"
-   ],
-   "zones": {},
-   "hours": {
-    "0": 27,
-    "1": 8,
-    "2": 4,
-    "3": 10,
-    "4": 4,
-    "5": 4,
-    "6": 5,
-    "7": 3,
-    "13": 38,
-    "14": 95,
-    "15": 80,
-    "16": 94,
-    "17": 113,
-    "18": 101,
-    "19": 110,
-    "20": 138,
-    "21": 82,
-    "22": 79,
-    "23": 96
-   },
-   "dows": {
-    "0": 85,
-    "1": 150,
-    "2": 192,
-    "3": 189,
-    "4": 156,
-    "5": 130,
-    "6": 189
-   }
-  },
-  {
    "hex": "a0a530",
    "reg": "N1401E",
    "type_code": "C172",
    "role": "transport",
-   "nation": "USA",
-   "n_obs": 936,
-   "n_days": 64,
+   "nation": "UNK",
+   "n_obs": 938,
+   "n_days": 65,
    "first_seen": "2026-09-16",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": "Peterson SFB",
    "home_dist_km": 15,
    "usual_callsigns": [
@@ -3521,7 +4128,7 @@
     "2": 3,
     "13": 36,
     "14": 96,
-    "15": 74,
+    "15": 76,
     "16": 71,
     "17": 87,
     "18": 79,
@@ -3532,7 +4139,7 @@
     "23": 92
    },
    "dows": {
-    "0": 115,
+    "0": 117,
     "1": 165,
     "2": 119,
     "3": 147,
@@ -3547,10 +4154,10 @@
    "type_code": "A320",
    "role": "unknown",
    "nation": "KWT",
-   "n_obs": 635,
-   "n_days": 63,
+   "n_obs": 637,
+   "n_days": 64,
    "first_seen": "2026-09-04",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": null,
    "home_dist_km": 302,
    "usual_callsigns": [
@@ -3570,7 +4177,7 @@
     "6": 23,
     "7": 60,
     "8": 91,
-    "9": 95,
+    "9": 97,
     "10": 54,
     "11": 27,
     "12": 43,
@@ -3582,7 +4189,7 @@
     "18": 1
    },
    "dows": {
-    "0": 114,
+    "0": 116,
     "1": 110,
     "2": 110,
     "3": 125,
@@ -3597,10 +4204,10 @@
    "type_code": "EC35",
    "role": "helicopter",
    "nation": "SWE",
-   "n_obs": 255,
-   "n_days": 62,
+   "n_obs": 256,
+   "n_days": 63,
    "first_seen": "2026-09-04",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "home_base": null,
    "home_dist_km": 284,
    "usual_callsigns": [
@@ -3618,7 +4225,7 @@
     "9": 21,
     "10": 21,
     "11": 38,
-    "12": 32,
+    "12": 33,
     "13": 22,
     "14": 17,
     "15": 14,
@@ -3631,7 +4238,7 @@
     "22": 1
    },
    "dows": {
-    "0": 34,
+    "0": 35,
     "1": 31,
     "2": 44,
     "3": 37,
@@ -3646,36 +4253,36 @@
    "type_code": "CL60",
    "role": "isr_biz",
    "nation": "USA",
-   "n_obs": 1628,
-   "n_days": 61,
+   "n_obs": 1655,
+   "n_days": 62,
    "first_seen": "2026-09-04",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": "Mihail Kogalniceanu AB",
    "home_dist_km": 30,
    "usual_callsigns": [
     "BRIO66"
    ],
    "zones": {
-    "nato-baltic": 0.53,
+    "nato-baltic": 0.52,
     "ukraine": 0.42
    },
    "hours": {
     "5": 31,
     "6": 115,
     "7": 171,
-    "8": 185,
-    "9": 172,
-    "10": 178,
-    "11": 219,
-    "12": 171,
-    "13": 191,
+    "8": 189,
+    "9": 177,
+    "10": 183,
+    "11": 225,
+    "12": 175,
+    "13": 194,
     "14": 120,
     "15": 56,
     "16": 18,
     "17": 1
    },
    "dows": {
-    "0": 220,
+    "0": 247,
     "1": 172,
     "2": 127,
     "3": 293,
@@ -3690,10 +4297,10 @@
    "type_code": "B350",
    "role": "isr",
    "nation": "USA",
-   "n_obs": 920,
-   "n_days": 61,
+   "n_obs": 941,
+   "n_days": 62,
    "first_seen": "2026-09-11",
-   "last_seen": "2026-11-27",
+   "last_seen": "2026-11-30",
    "home_base": null,
    "home_dist_km": 2459,
    "usual_callsigns": [
@@ -3703,10 +4310,10 @@
    "hours": {
     "0": 111,
     "1": 145,
-    "2": 108,
-    "3": 61,
-    "4": 28,
-    "5": 19,
+    "2": 111,
+    "3": 65,
+    "4": 32,
+    "5": 22,
     "6": 17,
     "7": 30,
     "8": 20,
@@ -3715,12 +4322,12 @@
     "18": 7,
     "19": 20,
     "20": 86,
-    "21": 114,
+    "21": 118,
     "22": 94,
-    "23": 49
+    "23": 52
    },
    "dows": {
-    "0": 173,
+    "0": 194,
     "1": 176,
     "2": 185,
     "3": 160,
@@ -3735,12 +4342,12 @@
    "type_code": "B762",
    "role": "unknown",
    "nation": "USA",
-   "n_obs": 578,
-   "n_days": 61,
+   "n_obs": 588,
+   "n_days": 62,
    "first_seen": "2026-09-12",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "home_base": "Al Minhad AB",
-   "home_dist_km": 29,
+   "home_dist_km": 28,
    "usual_callsigns": [
     "YETI42",
     "FLYER49",
@@ -3750,10 +4357,10 @@
     "iran-gulf": 1.0
    },
    "hours": {
-    "0": 22,
-    "1": 38,
+    "0": 28,
+    "1": 41,
     "2": 29,
-    "3": 29,
+    "3": 30,
     "4": 21,
     "5": 26,
     "6": 28,
@@ -3776,7 +4383,7 @@
     "23": 13
    },
    "dows": {
-    "0": 61,
+    "0": 71,
     "1": 115,
     "2": 82,
     "3": 62,
@@ -3791,10 +4398,10 @@
    "type_code": "B736",
    "role": "unknown",
    "nation": "USA",
-   "n_obs": 1037,
-   "n_days": 60,
+   "n_obs": 1046,
+   "n_days": 61,
    "first_seen": "2026-09-04",
-   "last_seen": "2026-11-26",
+   "last_seen": "2026-11-30",
    "home_base": "Nellis AFB",
    "home_dist_km": 54,
    "usual_callsigns": [
@@ -3815,7 +4422,7 @@
     "10": 28,
     "11": 61,
     "12": 71,
-    "13": 65,
+    "13": 67,
     "14": 48,
     "15": 48,
     "16": 28,
@@ -3823,12 +4430,12 @@
     "18": 54,
     "19": 29,
     "20": 39,
-    "21": 58,
-    "22": 100,
-    "23": 76
+    "21": 60,
+    "22": 103,
+    "23": 78
    },
    "dows": {
-    "0": 166,
+    "0": 175,
     "1": 210,
     "2": 207,
     "3": 238,
@@ -3842,10 +4449,10 @@
    "type_code": "EC45",
    "role": "helicopter",
    "nation": "FRA",
-   "n_obs": 385,
-   "n_days": 60,
+   "n_obs": 389,
+   "n_days": 61,
    "first_seen": "2026-09-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": "BA 125 Istres",
    "home_dist_km": 197,
    "usual_callsigns": [
@@ -3861,7 +4468,7 @@
     "8": 24,
     "9": 32,
     "10": 35,
-    "11": 39,
+    "11": 43,
     "12": 30,
     "13": 27,
     "14": 43,
@@ -3875,7 +4482,7 @@
     "23": 1
    },
    "dows": {
-    "0": 54,
+    "0": 58,
     "1": 47,
     "2": 52,
     "3": 55,
@@ -3887,15 +4494,15 @@
   {
    "hex": "e40090",
    "reg": "TEST",
-   "type_code": "E170",
+   "type_code": "",
    "role": "unknown",
    "nation": "BRA",
-   "n_obs": 1706,
-   "n_days": 60,
+   "n_obs": 1738,
+   "n_days": 61,
    "first_seen": "2026-09-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": null,
-   "home_dist_km": 1012,
+   "home_dist_km": 1027,
    "usual_callsigns": [
     "IWY774",
     "IWY775",
@@ -3903,29 +4510,29 @@
    ],
    "zones": {},
    "hours": {
-    "0": 94,
-    "1": 91,
+    "0": 98,
+    "1": 96,
     "2": 55,
-    "3": 39,
-    "4": 21,
-    "5": 6,
-    "10": 4,
-    "11": 32,
+    "3": 45,
+    "4": 22,
+    "5": 7,
+    "10": 5,
+    "11": 37,
     "12": 49,
-    "13": 118,
+    "13": 119,
     "14": 134,
-    "15": 126,
+    "15": 128,
     "16": 100,
     "17": 109,
     "18": 125,
     "19": 124,
     "20": 100,
-    "21": 120,
+    "21": 123,
     "22": 151,
-    "23": 108
+    "23": 111
    },
    "dows": {
-    "0": 269,
+    "0": 301,
     "1": 201,
     "2": 184,
     "3": 237,
@@ -3940,16 +4547,16 @@
    "type_code": "B736",
    "role": "unknown",
    "nation": "USA",
-   "n_obs": 916,
-   "n_days": 59,
+   "n_obs": 927,
+   "n_days": 60,
    "first_seen": "2026-09-11",
-   "last_seen": "2026-11-26",
+   "last_seen": "2026-11-30",
    "home_base": "Nellis AFB",
    "home_dist_km": 26,
    "usual_callsigns": [
     "JANET42",
-    "JANET13",
-    "JANET82"
+    "JANET82",
+    "JANET13"
    ],
    "zones": {},
    "hours": {
@@ -3961,27 +4568,175 @@
     "8": 5,
     "9": 4,
     "10": 20,
-    "11": 57,
-    "12": 68,
-    "13": 70,
+    "11": 59,
+    "12": 69,
+    "13": 71,
     "14": 54,
-    "15": 45,
+    "15": 47,
     "16": 33,
     "17": 25,
     "18": 43,
     "19": 24,
     "20": 42,
-    "21": 63,
-    "22": 84,
+    "21": 66,
+    "22": 86,
     "23": 68
    },
    "dows": {
-    "0": 134,
+    "0": 145,
     "1": 222,
     "2": 166,
     "3": 167,
     "4": 182,
     "5": 45
+   }
+  },
+  {
+   "hex": "87cc0a",
+   "reg": "07-3604",
+   "type_code": "B762",
+   "role": "unknown",
+   "nation": "JPN",
+   "n_obs": 1152,
+   "n_days": 59,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-11-30",
+   "home_base": "Yokota AB",
+   "home_dist_km": 218,
+   "usual_callsigns": [
+    "TRSTY61",
+    "TRSTY62",
+    "COLT61"
+   ],
+   "zones": {
+    "korea": 0.17,
+    "taiwan": 0.0
+   },
+   "hours": {
+    "0": 117,
+    "1": 120,
+    "2": 91,
+    "3": 32,
+    "4": 71,
+    "5": 104,
+    "6": 117,
+    "7": 108,
+    "8": 59,
+    "9": 55,
+    "10": 55,
+    "11": 37,
+    "12": 3,
+    "22": 65,
+    "23": 118
+   },
+   "dows": {
+    "0": 200,
+    "1": 258,
+    "2": 252,
+    "3": 227,
+    "4": 178,
+    "6": 37
+   }
+  },
+  {
+   "hex": "452198",
+   "reg": "LZ-EAN",
+   "type_code": "A320",
+   "role": "unknown",
+   "nation": "UNK",
+   "n_obs": 542,
+   "n_days": 59,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-11-30",
+   "home_base": null,
+   "home_dist_km": 318,
+   "usual_callsigns": [
+    "EAF9654",
+    "EAF9787",
+    "EAF9786"
+   ],
+   "zones": {
+    "ukraine": 0.46,
+    "nato-baltic": 0.19,
+    "lebanon-syria": 0.05,
+    "gaza": 0.02
+   },
+   "hours": {
+    "0": 24,
+    "1": 44,
+    "2": 20,
+    "3": 24,
+    "4": 42,
+    "5": 16,
+    "6": 19,
+    "7": 20,
+    "8": 24,
+    "9": 30,
+    "10": 24,
+    "11": 13,
+    "12": 29,
+    "13": 33,
+    "14": 48,
+    "15": 13,
+    "16": 29,
+    "17": 19,
+    "18": 9,
+    "19": 6,
+    "20": 19,
+    "21": 8,
+    "22": 19,
+    "23": 10
+   },
+   "dows": {
+    "0": 155,
+    "1": 45,
+    "2": 36,
+    "3": 50,
+    "4": 70,
+    "5": 70,
+    "6": 116
+   }
+  },
+  {
+   "hex": "3ffd25",
+   "reg": "",
+   "type_code": "",
+   "role": "unknown",
+   "nation": "UNK",
+   "n_obs": 821,
+   "n_days": 59,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-11-30",
+   "home_base": null,
+   "home_dist_km": 265,
+   "usual_callsigns": [
+    "DMYRM",
+    "DMFLX"
+   ],
+   "zones": {
+    "nato-baltic": 1.0
+   },
+   "hours": {
+    "7": 38,
+    "8": 60,
+    "9": 76,
+    "10": 105,
+    "11": 97,
+    "12": 93,
+    "13": 79,
+    "14": 112,
+    "15": 114,
+    "16": 45,
+    "17": 2
+   },
+   "dows": {
+    "0": 100,
+    "1": 122,
+    "2": 82,
+    "3": 110,
+    "4": 123,
+    "5": 152,
+    "6": 132
    }
   },
   {
@@ -4035,151 +4790,62 @@
    }
   },
   {
-   "hex": "87cc0a",
-   "reg": "07-3604",
-   "type_code": "B762",
-   "role": "unknown",
-   "nation": "JPN",
-   "n_obs": 1123,
-   "n_days": 58,
-   "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
-   "home_base": "Yokota AB",
-   "home_dist_km": 216,
-   "usual_callsigns": [
-    "TRSTY62",
-    "TRSTY61",
-    "COLT61"
-   ],
-   "zones": {
-    "korea": 0.17,
-    "taiwan": 0.0
-   },
-   "hours": {
-    "0": 117,
-    "1": 118,
-    "2": 86,
-    "3": 31,
-    "4": 71,
-    "5": 104,
-    "6": 117,
-    "7": 108,
-    "8": 56,
-    "9": 52,
-    "10": 51,
-    "11": 32,
-    "12": 3,
-    "22": 61,
-    "23": 116
-   },
-   "dows": {
-    "0": 171,
-    "1": 258,
-    "2": 252,
-    "3": 227,
-    "4": 178,
-    "6": 37
-   }
-  },
-  {
-   "hex": "452198",
-   "reg": "LZ-EAN",
-   "type_code": "A320",
-   "role": "unknown",
-   "nation": "UNK",
-   "n_obs": 537,
-   "n_days": 58,
-   "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
-   "home_base": null,
-   "home_dist_km": 318,
-   "usual_callsigns": [
-    "EAF9654",
-    "EAF9786",
-    "EAF9790"
-   ],
-   "zones": {
-    "ukraine": 0.47,
-    "nato-baltic": 0.2,
-    "lebanon-syria": 0.05,
-    "gaza": 0.02
-   },
-   "hours": {
-    "0": 24,
-    "1": 43,
-    "2": 19,
-    "3": 23,
-    "4": 40,
-    "5": 16,
-    "6": 19,
-    "7": 20,
-    "8": 24,
-    "9": 30,
-    "10": 24,
-    "11": 13,
-    "12": 29,
-    "13": 33,
-    "14": 48,
-    "15": 13,
-    "16": 29,
-    "17": 19,
-    "18": 9,
-    "19": 6,
-    "20": 19,
-    "21": 8,
-    "22": 19,
-    "23": 10
-   },
-   "dows": {
-    "0": 150,
-    "1": 45,
-    "2": 36,
-    "3": 50,
-    "4": 70,
-    "5": 70,
-    "6": 116
-   }
-  },
-  {
-   "hex": "3ffd25",
+   "hex": "249249",
    "reg": "",
    "type_code": "",
    "role": "unknown",
    "nation": "UNK",
-   "n_obs": 820,
+   "n_obs": 481,
    "n_days": 58,
-   "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
+   "first_seen": "2026-09-13",
+   "last_seen": "2026-11-30",
    "home_base": null,
-   "home_dist_km": 265,
+   "home_dist_km": 2408,
    "usual_callsigns": [
-    "DMYRM",
-    "DMFLX"
+    "BRACE42",
+    "SE11",
+    "CTM1360"
    ],
    "zones": {
-    "nato-baltic": 1.0
+    "iran-gulf": 0.07,
+    "nato-baltic": 0.02,
+    "ukraine": 0.0,
+    "korea": 0.0
    },
    "hours": {
-    "7": 38,
-    "8": 59,
-    "9": 76,
-    "10": 105,
-    "11": 97,
-    "12": 93,
-    "13": 79,
-    "14": 112,
-    "15": 114,
-    "16": 45,
-    "17": 2
+    "0": 12,
+    "1": 6,
+    "2": 3,
+    "3": 1,
+    "4": 1,
+    "5": 6,
+    "6": 1,
+    "7": 4,
+    "8": 19,
+    "9": 20,
+    "10": 21,
+    "11": 23,
+    "12": 30,
+    "13": 39,
+    "14": 26,
+    "15": 26,
+    "16": 26,
+    "17": 34,
+    "18": 36,
+    "19": 40,
+    "20": 30,
+    "21": 27,
+    "22": 30,
+    "23": 20
    },
    "dows": {
-    "0": 99,
-    "1": 122,
-    "2": 82,
-    "3": 110,
-    "4": 123,
-    "5": 152,
-    "6": 132
+    "0": 127,
+    "1": 97,
+    "2": 65,
+    "3": 93,
+    "4": 59,
+    "5": 23,
+    "6": 17
    }
   },
   {
@@ -4290,64 +4956,6 @@
     "4": 162,
     "5": 40,
     "6": 23
-   }
-  },
-  {
-   "hex": "249249",
-   "reg": "",
-   "type_code": "",
-   "role": "unknown",
-   "nation": "UNK",
-   "n_obs": 474,
-   "n_days": 57,
-   "first_seen": "2026-09-13",
-   "last_seen": "2026-11-29",
-   "home_base": null,
-   "home_dist_km": 2448,
-   "usual_callsigns": [
-    "BRACE42",
-    "SE11",
-    "CTM1360"
-   ],
-   "zones": {
-    "iran-gulf": 0.07,
-    "nato-baltic": 0.02,
-    "ukraine": 0.0,
-    "korea": 0.0
-   },
-   "hours": {
-    "0": 12,
-    "1": 6,
-    "2": 3,
-    "3": 1,
-    "5": 3,
-    "6": 1,
-    "7": 4,
-    "8": 19,
-    "9": 20,
-    "10": 20,
-    "11": 21,
-    "12": 30,
-    "13": 39,
-    "14": 26,
-    "15": 26,
-    "16": 26,
-    "17": 34,
-    "18": 36,
-    "19": 40,
-    "20": 30,
-    "21": 27,
-    "22": 30,
-    "23": 20
-   },
-   "dows": {
-    "0": 120,
-    "1": 97,
-    "2": 65,
-    "3": 93,
-    "4": 59,
-    "5": 23,
-    "6": 17
    }
   },
   {
@@ -4596,148 +5204,144 @@
    }
   },
   {
-   "hex": "ae0042",
-   "reg": "70-1581",
-   "type_code": "T38",
-   "role": "trainer",
-   "nation": "USA",
-   "n_obs": 410,
-   "n_days": 55,
-   "first_seen": "2026-09-11",
-   "last_seen": "2026-11-24",
-   "home_base": null,
-   "home_dist_km": 704,
+   "hex": "87cde5",
+   "reg": "58-1219",
+   "type_code": "KC2",
+   "role": "unknown",
+   "nation": "JPN",
+   "n_obs": 677,
+   "n_days": 56,
+   "first_seen": "2026-09-13",
+   "last_seen": "2026-11-30",
+   "home_base": "Yokota AB",
+   "home_dist_km": 51,
    "usual_callsigns": [
-    "SHOOT25",
-    "SHOOT51",
-    "SHOOT01"
+    "FENIXR2",
+    "JFS72",
+    "FENIX09"
    ],
-   "zones": {},
+   "zones": {
+    "taiwan": 0.06,
+    "korea": 0.03,
+    "myanmar": 0.0
+   },
    "hours": {
-    "0": 16,
-    "1": 8,
-    "2": 7,
-    "3": 3,
-    "13": 8,
-    "14": 54,
-    "15": 43,
-    "16": 19,
-    "17": 42,
-    "18": 68,
-    "19": 12,
-    "20": 22,
-    "21": 60,
-    "22": 42,
-    "23": 6
+    "0": 72,
+    "1": 94,
+    "2": 62,
+    "3": 19,
+    "4": 45,
+    "5": 70,
+    "6": 78,
+    "7": 90,
+    "8": 42,
+    "9": 30,
+    "10": 7,
+    "11": 6,
+    "22": 12,
+    "23": 50
    },
    "dows": {
-    "0": 69,
-    "1": 80,
-    "2": 77,
-    "3": 55,
-    "4": 64,
-    "5": 32,
+    "0": 108,
+    "1": 99,
+    "2": 130,
+    "3": 147,
+    "4": 119,
+    "5": 30,
+    "6": 44
+   }
+  },
+  {
+   "hex": "87c82c",
+   "reg": "9055",
+   "type_code": "C130",
+   "role": "transport",
+   "nation": "JPN",
+   "n_obs": 281,
+   "n_days": 56,
+   "first_seen": "2026-09-13",
+   "last_seen": "2026-11-30",
+   "home_base": "Yokosuka Naval Base",
+   "home_dist_km": 44,
+   "usual_callsigns": [
+    "JN9053"
+   ],
+   "zones": {
+    "korea": 0.07,
+    "taiwan": 0.01
+   },
+   "hours": {
+    "0": 49,
+    "1": 15,
+    "2": 16,
+    "3": 10,
+    "4": 11,
+    "5": 19,
+    "6": 25,
+    "7": 28,
+    "8": 17,
+    "9": 27,
+    "10": 8,
+    "11": 1,
+    "22": 11,
+    "23": 44
+   },
+   "dows": {
+    "0": 55,
+    "1": 32,
+    "2": 24,
+    "3": 51,
+    "4": 53,
+    "5": 33,
     "6": 33
    }
   },
   {
-   "hex": "3b7b82",
-   "reg": "F-ZBQW",
-   "type_code": "EC45",
-   "role": "helicopter",
-   "nation": "FRA",
-   "n_obs": 208,
+   "hex": "7cf8f5",
+   "reg": "A30-006",
+   "type_code": "E737",
+   "role": "awacs",
+   "nation": "AUS",
+   "n_obs": 700,
    "n_days": 55,
    "first_seen": "2026-09-11",
-   "last_seen": "2026-11-29",
-   "home_base": "BA 125 Istres",
-   "home_dist_km": 21,
-   "usual_callsigns": [
-    "DRAGO13"
-   ],
-   "zones": {},
-   "hours": {
-    "0": 2,
-    "1": 1,
-    "5": 3,
-    "6": 7,
-    "7": 8,
-    "8": 14,
-    "9": 15,
-    "10": 18,
-    "11": 12,
-    "12": 12,
-    "13": 12,
-    "14": 20,
-    "15": 11,
-    "16": 20,
-    "17": 22,
-    "18": 14,
-    "19": 5,
-    "20": 5,
-    "21": 2,
-    "22": 3,
-    "23": 2
-   },
-   "dows": {
-    "0": 35,
-    "1": 20,
-    "2": 28,
-    "3": 35,
-    "4": 25,
-    "5": 25,
-    "6": 40
-   }
-  },
-  {
-   "hex": "ae2682",
-   "reg": "6540",
-   "type_code": "AS65",
-   "role": "helicopter",
-   "nation": "USA",
-   "n_obs": 354,
-   "n_days": 55,
-   "first_seen": "2026-09-12",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "home_base": null,
-   "home_dist_km": 384,
+   "home_dist_km": 642,
    "usual_callsigns": [
-    "C6540"
+    "MGPE02",
+    "WGTL07",
+    "MTCH02"
    ],
    "zones": {},
    "hours": {
-    "0": 22,
-    "1": 1,
-    "2": 1,
-    "3": 2,
-    "4": 1,
-    "5": 2,
-    "6": 7,
-    "7": 7,
-    "8": 4,
-    "9": 5,
-    "10": 5,
-    "12": 5,
-    "13": 22,
-    "14": 52,
-    "15": 58,
-    "16": 30,
-    "17": 21,
-    "18": 19,
-    "19": 14,
-    "20": 11,
-    "21": 2,
-    "22": 23,
-    "23": 40
+    "0": 85,
+    "1": 71,
+    "2": 59,
+    "3": 48,
+    "4": 39,
+    "5": 37,
+    "6": 26,
+    "7": 19,
+    "8": 34,
+    "9": 35,
+    "10": 14,
+    "17": 4,
+    "18": 25,
+    "19": 30,
+    "20": 22,
+    "21": 9,
+    "22": 58,
+    "23": 85
    },
    "dows": {
-    "0": 59,
-    "1": 42,
-    "2": 48,
-    "3": 59,
-    "4": 64,
-    "5": 42,
-    "6": 40
+    "0": 150,
+    "1": 173,
+    "2": 139,
+    "3": 136,
+    "4": 72,
+    "5": 3,
+    "6": 27
    }
   }
  ]
